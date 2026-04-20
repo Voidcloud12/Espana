@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>España — The Official Traveller's Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ TOKENS ═══════════════ */
+:root{
+  --red:#C8102E; --red-d:#A00020; --red-bg:rgba(200,16,46,.08);
+  --gold:#D4A843; --gold-l:#F5C842; --gold-bg:rgba(212,168,67,.08);
+  --green:#2D7D32; --green-bg:rgba(45,125,50,.08);
+  --cream:#F7F3EC; --cream-d:#EDE7DC;
+  --dark:#17100A; --dark-2:#1E140C; --dark-3:#120D07;
+  --terra:#B55C2A; --blue:#1B3F72;
+  --sand:#DFC89A; --muted:#5E4432;
+  --sw:264px; --nh:60px;
+  --bd:rgba(212,168,67,.2);
+  --cs:0 2px 10px rgba(0,0,0,.07);
+  --hs:0 8px 28px rgba(0,0,0,.13);
+  --r:3px; --t:.22s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--dark);font-family:'Cormorant Garamond',serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;cursor:pointer;}
+a{text-decoration:none;}
+
+/* ═══════════════ TOP NAV ═══════════════ */
+.topnav{
+  position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:300;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem 0 calc(var(--sw) + 1.5rem);
+  background:var(--dark-3);border-bottom:1px solid var(--bd);
+  backdrop-filter:blur(8px);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:.7rem;cursor:pointer;
+  font-family:'Playfair Display',serif;font-size:1.25rem;
+  color:var(--gold);font-style:italic;letter-spacing:.05em;
+  user-select:none;transition:opacity var(--t);
+}
+.nav-logo:hover{opacity:.75;}
+.flag{display:flex;flex-direction:column;width:5px;height:18px;border-radius:2px;overflow:hidden;flex-shrink:0;}
+.flag span:nth-child(1),.flag span:nth-child(3){background:var(--red);flex:1;}
+.flag span:nth-child(2){background:var(--gold);flex:2;}
+.nav-right{display:flex;align-items:center;gap:.8rem;}
+.nav-bc{display:flex;align-items:center;gap:.4rem;font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;}
+.nav-bc-home{color:rgba(232,213,176,.32);cursor:pointer;transition:color var(--t);}
+.nav-bc-home:hover{color:var(--gold);}
+.nav-bc-sep{color:rgba(232,213,176,.18);font-size:.44rem;}
+.nav-bc-page{color:rgba(232,213,176,.65);}
+.nav-pill{
+  font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.14em;
+  text-transform:uppercase;padding:.3rem .7rem;
+  background:var(--red);color:white;border:none;
+}
+.mob-menu-btn{display:none;background:none;border:1px solid var(--bd);color:var(--sand);padding:.35rem .6rem;font-size:.9rem;}
+
+/* ═══════════════ SIDEBAR ═══════════════ */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--sw);
+  background:var(--dark-3);border-right:1px solid var(--bd);
+  z-index:200;display:flex;flex-direction:column;
+  padding-top:var(--nh);overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(212,168,67,.18);}
+
+.sb-id{padding:1.2rem 1.4rem .9rem;border-bottom:1px solid var(--bd);}
+.sb-id-sup{font-family:'Josefin Sans',sans-serif;font-size:.44rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(212,168,67,.55);margin-bottom:.3rem;}
+.sb-id-name{font-family:'Playfair Display',serif;font-size:.86rem;font-style:italic;color:var(--sand);}
+
+.sb-prog{padding:.65rem 1.4rem;border-bottom:1px solid var(--bd);}
+.sb-prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.38rem;}
+.sb-prog-lbl{font-family:'Josefin Sans',sans-serif;font-size:.44rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,213,176,.25);}
+.sb-prog-pct{font-family:'Josefin Sans',sans-serif;font-size:.44rem;color:var(--gold);}
+.prog-track{height:2px;background:rgba(255,255,255,.06);}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s ease;width:10%;}
+
+.sb-nav{flex:1;padding:.2rem 0;}
+.sb-grp-hd{
+  font-family:'Josefin Sans',sans-serif;font-size:.42rem;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(232,213,176,.2);
+  padding:.65rem 1.4rem .2rem;display:flex;align-items:center;gap:.5rem;
+}
+.sb-grp-hd::after{content:'';flex:1;height:1px;background:rgba(232,213,176,.06);}
+
+.sb-btn{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.55rem 1.4rem;border:none;border-left:2px solid transparent;
+  background:transparent;width:100%;text-align:left;
+  transition:all .18s;position:relative;
+}
+.sb-btn:hover{background:rgba(212,168,67,.045);border-left-color:rgba(212,168,67,.22);}
+.sb-btn:hover .sb-icon,.sb-btn:hover .sb-txt{color:rgba(232,213,176,.75);}
+.sb-btn.on{background:rgba(200,16,46,.08);border-left-color:var(--red);}
+.sb-btn.on .sb-icon{color:var(--gold);}
+.sb-btn.on .sb-txt{color:rgba(255,255,255,.88);}
+.sb-icon{font-size:.75rem;width:16px;text-align:center;flex-shrink:0;color:rgba(232,213,176,.26);transition:color .18s;}
+.sb-txt{font-family:'Josefin Sans',sans-serif;font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(232,213,176,.42);flex:1;transition:color .18s;}
+.sb-tag{font-family:'Josefin Sans',sans-serif;font-size:.4rem;letter-spacing:.05em;text-transform:uppercase;padding:.12rem .32rem;border-radius:2px;flex-shrink:0;}
+.sb-tag.r{background:rgba(200,16,46,.22);color:rgba(255,120,120,.85);}
+.sb-tag.b{background:rgba(27,66,114,.35);color:rgba(120,160,255,.85);}
+.sb-tag.g{background:rgba(45,125,50,.25);color:rgba(100,200,100,.85);}
+
+.sb-foot{padding:.9rem 1.4rem;border-top:1px solid var(--bd);}
+.sb-tip{background:var(--gold-bg);border:1px solid var(--bd);padding:.75rem .9rem;}
+.sb-tip-lbl{font-family:'Josefin Sans',sans-serif;font-size:.42rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,213,176,.28);margin-bottom:.28rem;}
+.sb-tip-val{font-family:'Playfair Display',serif;font-size:.88rem;color:var(--gold);margin-bottom:.18rem;}
+.sb-tip-sub{font-family:'Josefin Sans',sans-serif;font-size:.44rem;letter-spacing:.1em;color:rgba(232,213,176,.32);}
+
+/* ═══════════════ MAIN ═══════════════ */
+.main{margin-left:var(--sw);padding-top:var(--nh);min-height:100vh;display:flex;flex-direction:column;}
+.page{display:none;flex:1;flex-direction:column;animation:pgIn .28s ease both;}
+.page.on{display:flex;}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* Shared layout */
+.pg-body{flex:1;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 2.2rem;}
+.pg-pad{padding:48px 0 36px;}
+
+/* Shared type */
+.eyebrow{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.38em;text-transform:uppercase;color:var(--terra);margin-bottom:.45rem;display:flex;align-items:center;gap:.65rem;}
+.eyebrow::after{content:'';height:1px;background:rgba(181,92,42,.16);width:36px;}
+.pg-h1{font-family:'Playfair Display',serif;font-size:clamp(1.85rem,3.5vw,3rem);font-weight:700;line-height:1.1;margin-bottom:.75rem;color:var(--dark);}
+.pg-intro{font-size:1.06rem;line-height:1.85;color:var(--muted);max-width:560px;margin-bottom:2rem;font-weight:300;}
+
+/* Section divider */
+.sdiv{display:flex;align-items:center;gap:.9rem;margin:2rem 0 1.4rem;}
+.sdiv-line{flex:1;height:1px;background:rgba(0,0,0,.08);}
+.sdiv-lbl{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,0,0,.28);white-space:nowrap;}
+
+/* Info callout */
+.callout{background:var(--gold-bg);border:1px solid var(--bd);padding:.9rem 1.1rem;display:flex;gap:.75rem;align-items:flex-start;margin-bottom:1.6rem;}
+.callout-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem;}
+.callout-body{font-size:.9rem;color:var(--muted);line-height:1.62;}
+.callout-body strong{font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);display:block;margin-bottom:.2rem;}
+
+/* Page nav footer */
+.pg-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 2.2rem;background:var(--dark-2);
+  border-top:1px solid var(--bd);flex-shrink:0;
+}
+.pn-btn{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(232,213,176,.35);
+  background:transparent;border:1px solid rgba(212,168,67,.14);padding:.55rem 1rem;
+  transition:all .22s;
+}
+.pn-btn:hover{color:var(--gold);border-color:rgba(212,168,67,.45);background:var(--gold-bg);}
+.pn-btn:disabled{opacity:.18;cursor:default;}
+.pn-center{text-align:center;}
+.pn-label{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,213,176,.2);margin-bottom:.35rem;}
+.pn-dots{display:flex;gap:.35rem;justify-content:center;}
+.pn-dot{width:5px;height:5px;border-radius:50%;background:rgba(232,213,176,.12);border:none;padding:0;cursor:pointer;transition:background .2s;}
+.pn-dot.on{background:var(--red);}
+
+/* ═══════════════ HOME ═══════════════ */
+.hero{
+  min-height:calc(100vh - var(--nh));background:var(--dark);
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 66% 40%,rgba(200,16,46,.25) 0%,transparent 52%),
+    radial-gradient(ellipse at 16% 76%,rgba(212,168,67,.1) 0%,transparent 46%),
+    linear-gradient(150deg,#17100A 0%,#2B1712 42%,#110A0A 100%);
+}
+.hero-tex{
+  position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg,transparent,transparent 42px,rgba(212,168,67,.016) 42px,rgba(212,168,67,.016) 43px),
+  repeating-linear-gradient(-45deg,transparent,transparent 42px,rgba(212,168,67,.016) 42px,rgba(212,168,67,.016) 43px);
+}
+.hero-body{
+  position:relative;z-index:2;flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2.5rem 2rem 1.5rem;text-align:center;
+  animation:hIn 1.2s ease both;
+}
+@keyframes hIn{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+.h-kicker{font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.52em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:.75;}
+.h-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:900;line-height:.9;color:var(--cream);margin-bottom:.6rem;}
+.h-title em{color:var(--gold);font-style:italic;}
+.h-sub{font-size:clamp(.95rem,2.2vw,1.32rem);color:var(--sand);font-style:italic;font-weight:300;margin-bottom:2.5rem;}
+.h-orn{display:flex;align-items:center;gap:.9rem;margin-bottom:2.4rem;}
+.h-orn::before,.h-orn::after{content:'';width:50px;height:1px;background:linear-gradient(to right,transparent,rgba(212,168,67,.45));}
+.h-orn::after{transform:scaleX(-1);}
+.h-orn span{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(212,168,67,.42);}
+.h-stats{display:flex;justify-content:center;gap:2.2rem;flex-wrap:wrap;}
+.hs{text-align:center;}
+.hs-v{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--cream);display:block;}
+.hs-l{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,168,67,.45);}
+
+/* Facts ribbon */
+.ribbon{background:var(--red);display:flex;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}
+.ribbon::-webkit-scrollbar{display:none;}
+.rb{display:flex;flex-direction:column;align-items:center;padding:1rem 1.7rem;border-right:1px solid rgba(255,255,255,.14);flex-shrink:0;}
+.rb:last-child{border-right:none;}
+.rb-v{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;color:white;}
+.rb-l{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.58);margin-top:.1rem;}
+
+/* Quick nav grid */
+.qnav{background:var(--dark-2);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bd);flex-shrink:0;}
+.qn{
+  padding:1.5rem 1.2rem;border:none;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);
+  background:transparent;text-align:center;transition:all .25s;position:relative;overflow:hidden;
+}
+.qn:nth-child(4n){border-right:none;}
+.qn:nth-last-child(-n+4){border-bottom:none;}
+.qn::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transition:transform .25s;}
+.qn:hover{background:rgba(212,168,67,.04);}
+.qn:hover::after{transform:scaleX(1);}
+.qn-ic{font-size:1.6rem;display:block;margin-bottom:.5rem;}
+.qn-n{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--gold);margin-bottom:.18rem;}
+.qn-d{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(232,213,176,.32);}
+
+/* ═══════════════ MENU PAGE ═══════════════ */
+.tab-bar{display:flex;border:1px solid rgba(0,0,0,.1);width:fit-content;box-shadow:var(--cs);margin-bottom:1.8rem;}
+.tb{font-family:'Josefin Sans',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;padding:.75rem 1.7rem;border:none;background:white;color:rgba(24,16,10,.36);transition:all .22s;display:flex;align-items:center;gap:.45rem;border-right:1px solid rgba(0,0,0,.08);}
+.tb:last-child{border-right:none;}
+.tb.on.v{background:var(--green);color:white;}
+.tb.on.nv{background:var(--red);color:white;}
+.tb:not(.on):hover{background:var(--cream-d);color:var(--dark);}
+.mpanel{display:none;}
+.mpanel.on{display:block;}
+
+/* Day planner */
+.day-plan{background:white;border:1px solid rgba(0,0,0,.08);box-shadow:var(--cs);margin-bottom:1.8rem;overflow:hidden;}
+.dp-hd{padding:1.1rem 1.5rem .85rem;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.dp-left{}
+.dp-title{font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:700;}
+.dp-hd.v .dp-title{color:var(--green);}
+.dp-hd.nv .dp-title{color:var(--red);}
+.dp-sub{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:#bbb;margin-top:.2rem;}
+.dp-badge{font-family:'Josefin Sans',sans-serif;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;flex-shrink:0;margin-top:.2rem;}
+.dp-hd.v .dp-badge{background:var(--green-bg);color:var(--green);}
+.dp-hd.nv .dp-badge{background:var(--red-bg);color:var(--red);}
+.dp-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.dp-meal{padding:1.1rem 1.3rem;border-right:1px solid rgba(0,0,0,.06);}
+.dp-meal:last-child{border-right:none;}
+.dp-time{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.16em;text-transform:uppercase;color:#ccc;margin-bottom:.38rem;}
+.dp-dish{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;color:var(--dark);margin-bottom:.25rem;}
+.dp-note{font-size:.8rem;color:#999;line-height:1.5;}
+
+/* Meal block */
+.meal-block{margin-bottom:1.8rem;}
+.meal-hdr{display:flex;align-items:center;gap:.85rem;padding:.8rem 1.1rem;background:white;border:1px solid rgba(0,0,0,.07);box-shadow:var(--cs);margin-bottom:1rem;}
+.mh-icon{font-size:1.2rem;}
+.mh-name{font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:700;}
+.meal-hdr.v .mh-name{color:var(--green);}
+.meal-hdr.nv .mh-name{color:var(--red);}
+.mh-time{margin-left:auto;font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:#bbb;background:var(--cream-d);padding:.28rem .65rem;}
+
+/* Dish grid */
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.dc{background:white;border:1px solid rgba(0,0,0,.07);padding:1.3rem;transition:all var(--t);box-shadow:var(--cs);position:relative;}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.dc.v::before{background:var(--green);}
+.dc.nv::before{background:var(--red);}
+.dc:hover{transform:translateY(-3px);box-shadow:var(--hs);}
+.dc-em{font-size:1.55rem;margin-bottom:.55rem;display:block;}
+.dc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.15rem;}
+.dc-name{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:700;color:var(--dark);}
+.dc-badge{font-family:'Josefin Sans',sans-serif;font-size:.4rem;letter-spacing:.06em;text-transform:uppercase;padding:.13rem .35rem;flex-shrink:0;}
+.dc-badge.v{background:var(--green-bg);color:var(--green);}
+.dc-badge.nv{background:var(--red-bg);color:var(--red);}
+.dc-sp{font-family:'Josefin Sans',sans-serif;font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;color:#ccc;margin-bottom:.58rem;}
+.dc-desc{font-size:.86rem;line-height:1.64;color:var(--muted);}
+.dc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.75rem;padding-top:.65rem;border-top:1px solid rgba(0,0,0,.06);}
+.dc-price{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.08em;color:#bbb;}
+.dc-price strong{color:var(--dark);font-size:.85rem;font-family:'Playfair Display',serif;letter-spacing:0;}
+.dc-allergy{font-family:'Josefin Sans',sans-serif;font-size:.42rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.28);color:#8B6914;padding:.1rem .35rem;}
+
+/* ═══════════════ FOOD PAGE ═══════════════ */
+.food-pg{background:#130C06;}
+.food-pg .eyebrow{color:var(--gold);}
+.food-pg .eyebrow::after{background:rgba(212,168,67,.16);}
+.food-pg .pg-h1{color:var(--cream);}
+.food-pg .pg-intro{color:var(--sand);}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.07);}
+.fc{background:#1B1008;padding:1.85rem;transition:background var(--t);position:relative;overflow:hidden;}
+.fc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transition:transform .3s;}
+.fc:hover{background:#231510;}
+.fc:hover::after{transform:scaleX(1);}
+.fc-em{font-size:1.95rem;margin-bottom:.82rem;display:block;}
+.fc-name{font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:700;color:var(--gold);margin-bottom:.18rem;}
+.fc-region{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:.7rem;}
+.fc-desc{font-size:.88rem;line-height:1.7;color:#AE9278;}
+.fc-tip{margin-top:.88rem;padding:.62rem .88rem;background:rgba(212,168,67,.05);border-left:2px solid var(--gold);font-size:.82rem;color:var(--sand);font-style:italic;}
+.fc-tip strong{display:block;font-family:'Josefin Sans',sans-serif;font-size:.48rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-style:normal;margin-bottom:.22rem;}
+
+/* ═══════════════ DRINKS PAGE ═══════════════ */
+.drinks-pg{background:linear-gradient(140deg,#B80E28 0%,#7A0018 100%);}
+.drinks-pg .eyebrow{color:var(--gold-l);}
+.drinks-pg .eyebrow::after{background:rgba(245,200,66,.22);}
+.drinks-pg .pg-h1{color:white;}
+.drinks-pg .pg-intro{color:rgba(255,255,255,.68);}
+.drinks-pg .sdiv-line{background:rgba(255,255,255,.12);}
+.drinks-pg .sdiv-lbl{color:rgba(255,255,255,.3);}
+.drinks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);}
+.drc{background:rgba(0,0,0,.12);padding:1.75rem 1.35rem;text-align:center;transition:background var(--t);}
+.drc:hover{background:rgba(0,0,0,.22);}
+.drc-ic{font-size:1.85rem;margin-bottom:.65rem;}
+.drc-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:white;margin-bottom:.25rem;}
+.drc-sp{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);margin-bottom:.55rem;}
+.drc-desc{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.64;}
+.drc-tag{display:inline-block;margin-top:.65rem;font-family:'Josefin Sans',sans-serif;font-size:.42rem;letter-spacing:.1em;text-transform:uppercase;padding:.16rem .45rem;background:rgba(255,255,255,.1);color:rgba(255,255,255,.48);}
+.wine-block{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.1);padding:1.7rem;margin-top:1.6rem;display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;}
+.wine-block-ic{font-size:2.4rem;}
+.wine-block-h{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:white;margin-bottom:.45rem;}
+.wine-block-p{font-size:.9rem;color:rgba(255,255,255,.62);line-height:1.68;}
+.wine-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem;}
+.wt{font-family:'Josefin Sans',sans-serif;font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;padding:.24rem .6rem;background:rgba(212,168,67,.14);color:var(--gold-l);border:1px solid rgba(212,168,67,.22);}
+
+/* ═══════════════ ATTRACTIONS PAGE ═══════════════ */
+.city-tabs-bar{display:flex;border-bottom:2px solid rgba(0,0,0,.08);overflow-x:auto;scrollbar-width:none;margin-bottom:1.8rem;}
+.city-tabs-bar::-webkit-scrollbar{display:none;}
+.ctab{font-family:'Josefin Sans',sans-serif;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;padding:.7rem 1.3rem;border:none;background:transparent;color:rgba(0,0,0,.32);transition:all .2s;border-bottom:2px solid transparent;margin-bottom:-2px;flex-shrink:0;white-space:nowrap;}
+.ctab:hover{color:var(--dark);}
+.ctab.on{color:var(--red);border-bottom-color:var(--red);}
+.cpanel{display:none;}
+.cpanel.on{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;}
+
+.city-hero{grid-column:1/-1;background:var(--dark);padding:1.8rem 2rem;display:flex;align-items:flex-start;gap:1.8rem;overflow:hidden;position:relative;}
+.city-hero::before{content:'';position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(200,16,46,.1);}
+.ch-left{flex:1;}
+.ch-name{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:var(--gold);margin-bottom:.15rem;}
+.ch-reg{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,213,176,.38);margin-bottom:.75rem;}
+.ch-tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+.ch-tag{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;background:rgba(212,168,67,.1);color:rgba(212,168,67,.65);border:1px solid rgba(212,168,67,.18);}
+.ch-desc{font-size:.93rem;color:var(--sand);line-height:1.7;font-style:italic;font-weight:300;max-width:380px;flex-shrink:0;}
+
+.at{display:flex;gap:.9rem;padding:1rem;background:white;border:1px solid rgba(0,0,0,.07);margin-bottom:.7rem;transition:all var(--t);box-shadow:var(--cs);}
+.at:hover{transform:translateX(3px);box-shadow:var(--hs);}
+.at-ic{font-size:1.2rem;width:40px;height:40px;background:var(--cream-d);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.at-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.18rem;}
+.at-info{font-size:.84rem;color:var(--muted);line-height:1.6;}
+.at-tip{font-size:.78rem;color:var(--terra);font-style:italic;margin-top:.25rem;}
+
+/* ═══════════════ TRANSLATOR PAGE ═══════════════ */
+.t-pg{background:var(--dark-3);}
+.t-pg .eyebrow{color:var(--gold);}
+.t-pg .eyebrow::after{background:rgba(212,168,67,.16);}
+.t-pg .pg-h1{color:var(--cream);}
+.t-pg .pg-intro{color:var(--sand);}
+.t-dirbar{display:flex;align-items:center;justify-content:center;padding:.9rem 2rem;gap:1rem;background:rgba(0,0,0,.2);border:1px solid var(--bd);margin-bottom:1.5rem;}
+.t-lang{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold);min-width:120px;text-align:center;}
+.t-lang.tgt{color:rgba(232,213,176,.4);}
+.swap-btn{background:rgba(200,16,46,.16);border:1px solid rgba(200,16,46,.32);color:var(--red);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;transition:all .26s;flex-shrink:0;}
+.swap-btn:hover{background:var(--red);color:white;transform:rotate(180deg);}
+.t-cats{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;}
+.tcat{font-family:'Josefin Sans',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:.4rem .9rem;border:1px solid rgba(212,168,67,.2);background:rgba(212,168,67,.05);color:rgba(232,213,176,.45);cursor:pointer;transition:all .2s;border-radius:2px;}
+.tcat:hover{background:rgba(212,168,67,.1);color:var(--sand);}
+.tcat.on{background:var(--red);border-color:var(--red);color:white;}
+.t-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.08);}
+.ph-card{background:#1C1008;padding:1.4rem;cursor:pointer;transition:all .25s;position:relative;border:none;text-align:left;width:100%;}
+.ph-card:hover{background:#251510;}
+.ph-card.flipped{background:#1A0E20;}
+.ph-card-cat{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,168,67,.35);margin-bottom:.5rem;}
+.ph-src{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);line-height:1.3;margin-bottom:.3rem;}
+.ph-hint{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(232,213,176,.25);}
+.ph-back{display:none;}
+.ph-card.flipped .ph-front{display:none;}
+.ph-card.flipped .ph-back{display:block;}
+.ph-tgt{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#A8D8A8;line-height:1.3;margin-bottom:.4rem;}
+.ph-phonetic{font-size:.85rem;color:var(--terra);font-style:italic;margin-bottom:.8rem;}
+.ph-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+.ph-listen{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;background:rgba(168,216,168,.1);border:1px solid rgba(168,216,168,.25);color:#A8D8A8;cursor:pointer;border-radius:2px;transition:all .2s;}
+.ph-listen:hover{background:rgba(168,216,168,.2);}
+.ph-listen-src{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.2);color:var(--gold);cursor:pointer;border-radius:2px;transition:all .2s;}
+.ph-listen-src:hover{background:rgba(212,168,67,.16);}
+.ph-flip-back{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;background:transparent;border:1px solid rgba(255,255,255,.08);color:rgba(232,213,176,.3);cursor:pointer;border-radius:2px;margin-left:auto;}
+.ph-hidden{display:none !important;}
+/* keep spin for any leftover refs */
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.t-wrap{background:#131008;border:1px solid var(--bd);}
+.t-modebar{display:flex;background:rgba(0,0,0,.22);border-bottom:1px solid var(--bd);}
+.tm{flex:1;font-family:'Josefin Sans',sans-serif;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;padding:.78rem;border:none;background:transparent;color:rgba(232,213,176,.28);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.42rem;border-right:1px solid var(--bd);}
+.tm:last-child{border-right:none;}
+.tm.on{background:rgba(200,16,46,.12);color:var(--gold);box-shadow:inset 0 -2px 0 var(--red);}
+.tm:hover:not(.on){background:rgba(255,255,255,.04);color:rgba(232,213,176,.52);}
+.t-dirbar{display:flex;align-items:center;justify-content:center;padding:.8rem 2rem;gap:1rem;border-bottom:1px solid var(--bd);background:rgba(0,0,0,.1);}
+.t-lang{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;display:flex;align-items:center;gap:.45rem;padding:.32rem 1rem;min-width:126px;justify-content:center;}
+.t-lang.src{color:var(--gold);}
+.t-lang.tgt{color:rgba(232,213,176,.28);}
+.swap-btn{background:rgba(200,16,46,.16);border:1px solid rgba(200,16,46,.32);color:var(--red);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;transition:all .26s;flex-shrink:0;}
+.swap-btn:hover{background:var(--red);color:white;transform:rotate(180deg);}
+.t-panel{display:none;}
+.t-panel.on{display:block;}
+
+/* Text translation */
+.txt-grid{display:grid;grid-template-columns:1fr 1fr;min-height:250px;}
+.t-pane{display:flex;flex-direction:column;}
+.t-pane:first-child{border-right:1px solid var(--bd);}
+.t-pane-hdr{padding:.62rem 1.05rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.1);}
+.t-pl{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.t-acts{display:flex;gap:.32rem;}
+.abt{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:rgba(232,213,176,.4);padding:.24rem .5rem;font-size:.68rem;cursor:pointer;border-radius:2px;transition:all .18s;font-family:'Josefin Sans',sans-serif;letter-spacing:.05em;display:flex;align-items:center;gap:.2rem;}
+.abt:hover{background:rgba(255,255,255,.1);color:var(--cream);}
+.abt.rec{background:rgba(200,16,46,.2);border-color:var(--red);color:var(--red);animation:rPulse 1s infinite;}
+@keyframes rPulse{0%,100%{opacity:1}50%{opacity:.5}}
+.t-ta{flex:1;width:100%;background:transparent;border:none;color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.68;padding:.95rem 1.25rem;resize:none;outline:none;min-height:165px;}
+.t-ta::placeholder{color:rgba(232,213,176,.17);font-style:italic;}
+.t-ta:read-only{cursor:default;color:var(--sand);}
+.t-ph{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.38rem;padding:1.4rem;font-size:.88rem;color:rgba(232,213,176,.18);font-style:italic;text-align:center;}
+.t-ph-ic{font-size:1.7rem;opacity:.22;}
+.t-foot{padding:.75rem 1.25rem;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.1);}
+.t-cc{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.1em;color:rgba(232,213,176,.25);}
+.t-btn{font-family:'Josefin Sans',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;background:var(--red);color:white;border:none;padding:.52rem 1.25rem;cursor:pointer;transition:background .2s;display:flex;align-items:center;gap:.38rem;}
+.t-btn:hover{background:var(--red-d);}
+.t-btn:disabled{background:rgba(200,16,46,.28);cursor:not-allowed;}
+.t-spin{width:10px;height:10px;border:1.5px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .65s linear infinite;display:none;}
+.t-spin.on{display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.chips-wrap{padding:1rem 1.25rem;border-top:1px solid var(--bd);}
+.chips-lbl{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,213,176,.25);margin-bottom:.65rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;}
+.chip{font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.07em;padding:.35rem .7rem;background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.15);color:rgba(232,213,176,.52);cursor:pointer;transition:all .18s;border-radius:2px;}
+.chip:hover{background:rgba(212,168,67,.13);color:var(--sand);border-color:rgba(212,168,67,.35);}
+
+/* Voice translation */
+.sp-wrap{padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1.6rem;}
+.sp-dir{display:flex;align-items:center;gap:1.3rem;}
+.sp-lang{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold);}
+.sp-arrow{color:rgba(232,213,176,.26);font-size:1.3rem;}
+.mic-area{display:flex;flex-direction:column;align-items:center;gap:.75rem;}
+.mic-ring{position:relative;width:90px;height:90px;display:flex;align-items:center;justify-content:center;}
+.mic-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(200,16,46,.18);transition:all .3s;}
+.mic-ring.on::before{border-color:var(--red);animation:mPulse 1.2s infinite;}
+@keyframes mPulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.55);opacity:0}}
+.mic-btn{width:72px;height:72px;border-radius:50%;background:rgba(200,16,46,.13);border:2px solid rgba(200,16,46,.35);color:var(--red);font-size:1.6rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;z-index:1;position:relative;}
+.mic-btn:hover{background:rgba(200,16,46,.22);transform:scale(1.05);}
+.mic-btn.on{background:var(--red);color:white;border-color:var(--red);box-shadow:0 0 24px rgba(200,16,46,.35);}
+.mic-status{font-family:'Josefin Sans',sans-serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,213,176,.35);text-align:center;}
+.mic-status.on{color:var(--red);}
+.sp-res{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);}
+.sp-box{background:rgba(0,0,0,.2);padding:1.05rem 1.3rem;}
+.sp-lbl{font-family:'Josefin Sans',sans-serif;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem;display:flex;align-items:center;justify-content:space-between;}
+.sp-play{background:transparent;border:1px solid rgba(212,168,67,.2);color:rgba(212,168,67,.42);padding:.15rem .42rem;font-size:.65rem;cursor:pointer;border-radius:2px;transition:all .18s;}
+.sp-play:hover{border-color:var(--gold);color:var(--gold);}
+.sp-txt{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);line-height:1.58;min-height:50px;}
+.sp-txt.empty{color:rgba(232,213,176,.18);font-style:italic;font-size:.9rem;}
+
+/* ═══════════════ ETIQUETTE PAGE ═══════════════ */
+.etiq-pg{background:var(--blue);}
+.etiq-pg .eyebrow{color:var(--gold);}
+.etiq-pg .eyebrow::after{background:rgba(212,168,67,.22);}
+.etiq-pg .pg-h1{color:white;}
+.etiq-pg .pg-intro{color:rgba(255,255,255,.68);}
+.etiq-pg .sdiv-line{background:rgba(255,255,255,.1);}
+.etiq-pg .sdiv-lbl{color:rgba(255,255,255,.28);}
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);}
+.tc{background:rgba(255,255,255,.04);padding:1.85rem;transition:background var(--t);}
+.tc:hover{background:rgba(255,255,255,.085);}
+.tc-n{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:rgba(212,168,67,.16);line-height:1;margin-bottom:.3rem;}
+.tc-h{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:.6rem;}
+.tc-p{font-size:.87rem;color:rgba(255,255,255,.65);line-height:1.7;}
+
+/* ═══════════════ PHRASES PAGE ═══════════════ */
+.phrases-pg{background:#130C06;}
+.phrases-pg .eyebrow{color:var(--gold);}
+.phrases-pg .eyebrow::after{background:rgba(212,168,67,.16);}
+.phrases-pg .pg-h1{color:var(--cream);}
+.phrases-pg .pg-intro{color:var(--sand);}
+.phrases-pg .sdiv-line{background:rgba(212,168,67,.1);}
+.phrases-pg .sdiv-lbl{color:rgba(232,213,176,.28);}
+
+/* Filter bar */
+.ph-filter{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.6rem;}
+.phf{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;padding:.38rem .8rem;border:1px solid rgba(212,168,67,.18);background:transparent;color:rgba(232,213,176,.4);cursor:pointer;border-radius:2px;transition:all .2s;}
+.phf:hover{border-color:rgba(212,168,67,.4);color:var(--sand);}
+.phf.on{background:rgba(200,16,46,.18);border-color:var(--red);color:rgba(255,160,160,.9);}
+
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.07);}
+.pc{background:#1B1008;padding:1.1rem 1.3rem;transition:all var(--t);border-left:3px solid transparent;}
+.pc:hover{background:#241610;border-left-color:var(--red);}
+.pc.ph-hidden{display:none;}
+.pc-sp{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold);margin-bottom:.25rem;}
+.pc-en{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,213,176,.32);margin-bottom:.35rem;}
+.pc-ph{font-size:.85rem;color:var(--terra);font-style:italic;}
+.pc-cat-tag{display:inline-block;margin-top:.4rem;font-family:'Josefin Sans',sans-serif;font-size:.4rem;letter-spacing:.1em;text-transform:uppercase;padding:.1rem .32rem;background:rgba(212,168,67,.08);color:rgba(212,168,67,.45);border:1px solid rgba(212,168,67,.14);}
+
+/* ═══════════════ SEASONS PAGE ═══════════════ */
+.seas-pg .sdiv-line{background:rgba(0,0,0,.08);}
+.seas-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-bottom:2rem;}
+.sc{background:white;border:1px solid rgba(0,0,0,.08);box-shadow:var(--cs);overflow:hidden;transition:all var(--t);}
+.sc:hover{box-shadow:var(--hs);transform:translateY(-3px);}
+.sc-hd{padding:1.3rem 1.6rem 1rem;border-bottom:1px solid rgba(0,0,0,.07);}
+.sc.spring .sc-hd{background:linear-gradient(135deg,#f1f8e9,#e8f5e9);}
+.sc.summer .sc-hd{background:linear-gradient(135deg,#fffde7,#fff8e1);}
+.sc.autumn .sc-hd{background:linear-gradient(135deg,#fbe9e7,#fff3e0);}
+.sc.winter .sc-hd{background:linear-gradient(135deg,#e8eaf6,#e3f2fd);}
+.sc-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.4rem;}
+.sc-ic{font-size:2rem;}
+.sc-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--dark);}
+.sc-months{font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#aaa;}
+.sc-rating{font-size:.95rem;letter-spacing:.05em;margin-top:.2rem;}
+.sc-body{padding:1.2rem 1.6rem;}
+.sc-desc{font-size:.9rem;line-height:1.72;color:var(--muted);margin-bottom:1rem;}
+.sc-facts{display:flex;flex-wrap:wrap;gap:.4rem;}
+.sc-fact{font-family:'Josefin Sans',sans-serif;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border-radius:2px;}
+.sc.spring .sc-fact{background:#e8f5e9;color:#2d7d32;}
+.sc.summer .sc-fact{background:#fff8e1;color:#f57f17;}
+.sc.autumn .sc-fact{background:#fbe9e7;color:#bf360c;}
+.sc.winter .sc-fact{background:#e8eaf6;color:#283593;}
+
+/* Best time calendar strip */
+.month-strip{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:1.6rem;}
+.ms{padding:.55rem .3rem;text-align:center;border-radius:2px;}
+.ms-name{font-family:'Josefin Sans',sans-serif;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.18rem;}
+.ms-bar{height:4px;border-radius:2px;margin-bottom:.18rem;}
+.ms-score{font-family:'Josefin Sans',sans-serif;font-size:.44rem;color:rgba(0,0,0,.35);}
+.ms.great{background:#f1f8e9;}.ms.great .ms-bar{background:#4CAF50;}.ms.great .ms-name{color:#2d7d32;}
+.ms.good{background:#fff8e1;}.ms.good .ms-bar{background:#FFC107;}.ms.good .ms-name{color:#f57f17;}
+.ms.ok{background:#fafafa;}.ms.ok .ms-bar{background:#ccc;}.ms.ok .ms-name{color:#888;}
+.ms.busy{background:#fbe9e7;}.ms.busy .ms-bar{background:#ef9a9a;}.ms.busy .ms-name{color:#c62828;}
+
+/* ═══════════════ TRANSPORT PAGE ═══════════════ */
+.trans-pg-wrap{background:#F0EAE0;}
+.t-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.8rem;}
+.trc{background:white;border:1px solid rgba(0,0,0,.08);padding:1.8rem;border-top:3px solid var(--gold);box-shadow:var(--cs);transition:all var(--t);}
+.trc:hover{box-shadow:var(--hs);transform:translateY(-3px);}
+.trc-ic{font-size:1.8rem;margin-bottom:.7rem;}
+.trc-n{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--dark);margin-bottom:.6rem;}
+.trc-p{font-size:.86rem;color:var(--muted);line-height:1.7;}
+.trc-tips{margin-top:.9rem;padding-top:.75rem;border-top:1px solid rgba(0,0,0,.07);}
+.trc-tip-item{display:flex;gap:.45rem;font-size:.82rem;color:var(--muted);margin-bottom:.38rem;align-items:flex-start;}
+.trc-tip-item::before{content:'→';color:var(--terra);flex-shrink:0;font-size:.7rem;margin-top:.12rem;}
+
+/* Quick tips row */
+.qt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.08);}
+.qt{background:white;padding:1.1rem;text-align:center;}
+.qt-ic{font-size:1.4rem;margin-bottom:.5rem;}
+.qt-h{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;color:var(--dark);margin-bottom:.22rem;}
+.qt-p{font-size:.8rem;color:var(--muted);line-height:1.55;}
+
+/* ═══════════════ MOBILE ═══════════════ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:150;}
+.overlay.on{display:block;}
+.mob-fab{display:none;position:fixed;bottom:1.2rem;right:1.2rem;z-index:350;background:var(--red);color:white;border:none;width:42px;height:42px;border-radius:50%;font-size:1rem;box-shadow:0 4px 14px rgba(200,16,46,.4);}
+
+@media(max-width:1000px){
+  .topnav{padding-left:1.2rem;}
+  .sidebar{transform:translateX(-100%);transition:transform .3s;}
+  .sidebar.on{transform:translateX(0);}
+  .main{margin-left:0;}
+  .mob-fab{display:flex;align-items:center;justify-content:center;}
+  .mob-menu-btn{display:block;}
+  .nav-bc{display:none;}
+  .food-grid,.tips-grid{grid-template-columns:repeat(2,1fr);}
+  .cpanel.on,.attr-grid{grid-template-columns:1fr;}
+  .seas-cards{grid-template-columns:1fr;}
+  .t-cards{grid-template-columns:1fr;}
+  .qt-grid{grid-template-columns:repeat(2,1fr);}
+  .drinks-grid{grid-template-columns:repeat(2,1fr);}
+  .qnav{grid-template-columns:repeat(2,1fr);}
+  .qn:nth-child(2n){border-right:none;}
+  .qn:nth-child(4n){border-right:1px solid var(--bd);}
+}
+@media(max-width:660px){
+  .food-grid,.tips-grid,.ph-grid{grid-template-columns:1fr;}
+  .dg{grid-template-columns:1fr;}
+  .dp-grid{grid-template-columns:repeat(2,1fr);}
+  .txt-grid{grid-template-columns:1fr;}
+  .sp-res{grid-template-columns:1fr;}
+  .month-strip{grid-template-columns:repeat(6,1fr);}
+  .wrap{padding:0 1.2rem;}
+  .qnav{grid-template-columns:1fr;}
+  .qn{border-right:none !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSB()"></div>
+
+<!-- ══════ SIDEBAR ══════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-id">
+    <div class="sb-id-sup">España · Traveller's Guide</div>
+    <div class="sb-id-name">Your Complete Companion</div>
+  </div>
+  <div class="sb-prog">
+    <div class="sb-prog-row">
+      <span class="sb-prog-lbl">Progress</span>
+      <span class="sb-prog-pct" id="sbPct">10%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-grp-hd">Start Here</div>
+    <button class="sb-btn on" onclick="go('home')"><span class="sb-icon">🏠</span><span class="sb-txt">Home</span></button>
+
+    <div class="sb-grp-hd">Food &amp; Drink</div>
+    <button class="sb-btn" onclick="go('menu')"><span class="sb-icon">🍽</span><span class="sb-txt">Menu Guide</span><span class="sb-tag g">Veg/Non-Veg</span></button>
+    <button class="sb-btn" onclick="go('food')"><span class="sb-icon">🥘</span><span class="sb-txt">Iconic Dishes</span></button>
+    <button class="sb-btn" onclick="go('drinks')"><span class="sb-icon">🍷</span><span class="sb-txt">Drinks Guide</span></button>
+
+    <div class="sb-grp-hd">Destinations</div>
+    <button class="sb-btn" onclick="go('attractions')"><span class="sb-icon">🏛</span><span class="sb-txt">Attractions</span></button>
+
+    <div class="sb-grp-hd">Travel Smart</div>
+    <button class="sb-btn" onclick="go('translator')"><span class="sb-icon">🌐</span><span class="sb-txt">Live Translator</span><span class="sb-tag b">AI</span></button>
+    <button class="sb-btn" onclick="go('etiquette')"><span class="sb-icon">🎭</span><span class="sb-txt">Culture &amp; Etiquette</span></button>
+    <button class="sb-btn" onclick="go('phrases')"><span class="sb-icon">🗣</span><span class="sb-txt">Essential Phrases</span></button>
+    <button class="sb-btn" onclick="go('seasons')"><span class="sb-icon">📅</span><span class="sb-txt">When to Visit</span></button>
+    <button class="sb-btn" onclick="go('transport')"><span class="sb-icon">🚄</span><span class="sb-txt">Getting Around</span></button>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-tip">
+      <div class="sb-tip-lbl">Best Season Right Now</div>
+      <div class="sb-tip-val">🌸 Spring — Ideal</div>
+      <div class="sb-tip-sub">18–24°C · Fewer crowds · Great value</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════ TOP NAV ══════ -->
+<header class="topnav">
+  <div class="nav-logo" onclick="go('home')">
+    <div class="flag"><span></span><span></span><span></span></div>
+    España — Traveller's Guide
+  </div>
+  <div class="nav-right">
+    <div class="nav-bc">
+      <span class="nav-bc-home" onclick="go('home')">Home</span>
+      <span class="nav-bc-sep">›</span>
+      <span class="nav-bc-page" id="bcPage">Overview</span>
+    </div>
+    <span class="nav-pill">🇪🇸 2025</span>
+    <button class="mob-menu-btn" onclick="toggleSB()">☰</button>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ══════════════════════════════════════
+   HOME
+══════════════════════════════════════ -->
+<div class="page on" id="page-home">
+  <div class="pg-body">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-tex"></div>
+      <div class="hero-body">
+        <p class="h-kicker">✦ The Official Traveller's Companion ✦</p>
+        <h1 class="h-title">Viva<br><em>España</em></h1>
+        <p class="h-sub">Food · Culture · Sights · Language — Everything in one place</p>
+        <div class="h-orn"><span>Est. Cultura Española</span></div>
+        <div class="h-stats">
+          <div class="hs"><span class="hs-v">🇪🇸</span><span class="hs-l">Kingdom of Spain</span></div>
+          <div class="hs"><span class="hs-v">17</span><span class="hs-l">Regions</span></div>
+          <div class="hs"><span class="hs-v">€ Euro</span><span class="hs-l">Currency</span></div>
+          <div class="hs"><span class="hs-v">50M+</span><span class="hs-l">Annual Visitors</span></div>
+          <div class="hs"><span class="hs-v">3rd</span><span class="hs-l">World Tourism</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ribbon">
+      <div class="rb"><span class="rb-v">GMT+1</span><span class="rb-l">Time Zone</span></div>
+      <div class="rb"><span class="rb-v">Español</span><span class="rb-l">Language</span></div>
+      <div class="rb"><span class="rb-v">14–35°C</span><span class="rb-l">Temperature</span></div>
+      <div class="rb"><span class="rb-v">220V</span><span class="rb-l">Power · Type F</span></div>
+      <div class="rb"><span class="rb-v">112</span><span class="rb-l">Emergency</span></div>
+      <div class="rb"><span class="rb-v">+34</span><span class="rb-l">Country Code</span></div>
+    </div>
+    <div class="qnav">
+      <button class="qn" onclick="go('menu')"><span class="qn-ic">🍽</span><div class="qn-n">Menu Guide</div><div class="qn-d">Veg &amp; Non-Veg Menus</div></button>
+      <button class="qn" onclick="go('food')"><span class="qn-ic">🥘</span><div class="qn-n">Iconic Dishes</div><div class="qn-d">Know what you're eating</div></button>
+      <button class="qn" onclick="go('drinks')"><span class="qn-ic">🍷</span><div class="qn-n">Drinks Guide</div><div class="qn-d">Wines, beers &amp; coffees</div></button>
+      <button class="qn" onclick="go('attractions')"><span class="qn-ic">🏛</span><div class="qn-n">Attractions</div><div class="qn-d">Madrid · Barcelona · Seville</div></button>
+      <button class="qn" onclick="go('translator')"><span class="qn-ic">🌐</span><div class="qn-n">Live Translator</div><div class="qn-d">AI Spanish ↔ English</div></button>
+      <button class="qn" onclick="go('etiquette')"><span class="qn-ic">🎭</span><div class="qn-n">Etiquette</div><div class="qn-d">Culture &amp; customs</div></button>
+      <button class="qn" onclick="go('phrases')"><span class="qn-ic">🗣</span><div class="qn-n">Phrases</div><div class="qn-d">Essential Spanish</div></button>
+      <button class="qn" onclick="go('seasons')"><span class="qn-ic">📅</span><div class="qn-n">When to Visit</div><div class="qn-d">Best times by season</div></button>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" disabled>← Previous</button>
+    <div class="pn-center"><div class="pn-label">Navigate the guide</div><div class="pn-dots" id="dots"></div></div>
+    <button class="pn-btn" onclick="goNext()">Menu Guide →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   MENU GUIDE
+══════════════════════════════════════ -->
+<div class="page" id="page-menu">
+  <div class="pg-body">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">🍽 Vegetarian &amp; Non-Vegetarian Menus</p>
+      <h1 class="pg-h1">What Should I Order?</h1>
+      <p class="pg-intro">This full-day meal planner tells you exactly what to eat — breakfast to dinner — whether you eat meat or not. Includes dish names, pronunciation guides, and average prices.</p>
+      <div class="callout"><span class="callout-icon">💡</span><div class="callout-body"><strong>Key tip for vegetarians</strong>Always say "sin carne, por favor" (without meat). Many dishes that look vegetarian may contain jamón (ham) as a base. Always ask: "¿Tiene carne?" — Does it contain meat?</div></div>
+      <div class="tab-bar">
+        <button class="tb v on" onclick="swMenu('v',this)">🟢 &nbsp;Vegetarian</button>
+        <button class="tb nv" onclick="swMenu('nv',this)">🔴 &nbsp;Non-Vegetarian</button>
+      </div>
+
+      <!-- VEG PANEL -->
+      <div class="mpanel on" id="mp-v">
+        <div class="day-plan">
+          <div class="dp-hd v"><div class="dp-left"><div class="dp-title">🥗 Perfect Vegetarian Day in Spain</div><div class="dp-sub">Curated meal plan · All dishes 100% meat-free</div></div><span class="dp-badge">Fully Meat-Free</span></div>
+          <div class="dp-grid">
+            <div class="dp-meal"><div class="dp-time">☕ Breakfast · 8–10am</div><div class="dp-dish">Pan con Tomate</div><div class="dp-note">Bread, tomato, olive oil. Simple Catalan perfection.</div></div>
+            <div class="dp-meal"><div class="dp-time">🍽 Lunch · 2–4pm</div><div class="dp-dish">Gazpacho + Tortilla</div><div class="dp-note">Cold tomato soup + thick potato omelette.</div></div>
+            <div class="dp-meal"><div class="dp-time">🍷 Tapas · 6–8pm</div><div class="dp-dish">Patatas Bravas + Pimientos</div><div class="dp-note">Spicy fried potatoes &amp; padron peppers.</div></div>
+            <div class="dp-meal"><div class="dp-time">🌙 Dinner · 9–11pm</div><div class="dp-dish">Paella de Verduras</div><div class="dp-note">Vegetable paella with artichokes &amp; saffron.</div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr v"><span class="mh-icon">☕</span><span class="mh-name">Breakfast — Desayuno</span><span class="mh-time">8:00 – 10:30 AM</span></div>
+          <div class="dg">
+            <div class="dc v"><span class="dc-em">🍅</span><div class="dc-row"><span class="dc-name">Pan con Tomate</span><span class="dc-badge v">Vegan</span></div><div class="dc-sp">PAN KON TOH-MAH-TEH</div><div class="dc-desc">Toasted bread rubbed with ripe tomato, drizzled with olive oil and sea salt. A Catalan morning staple eaten at every bar. Utterly simple, addictive, and cheap.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€2–4</strong></div></div></div>
+            <div class="dc v"><span class="dc-em">🍩</span><div class="dc-row"><span class="dc-name">Churros con Chocolate</span><span class="dc-badge v">Veg</span></div><div class="dc-sp">CHOO-RROS KON CHO-KO-LAH-TEH</div><div class="dc-desc">Fried dough sticks with thick dark drinking chocolate. The Spanish morning institution — eaten standing at a bar counter or at 4am after a night out.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€3–5</strong></div></div></div>
+            <div class="dc v"><span class="dc-em">🥐</span><div class="dc-row"><span class="dc-name">Napolitana de Chocolate</span><span class="dc-badge v">Veg</span></div><div class="dc-sp">NA-PO-LEE-TAH-NA</div><div class="dc-desc">A chocolate-filled pastry from every panadería (bakery). Order with "un café con leche" for the classic Spanish morning pairing.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€1.5–3</strong></div></div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr v"><span class="mh-icon">🍽</span><span class="mh-name">Lunch — Comida</span><span class="mh-time">2:00 – 4:30 PM</span></div>
+          <div class="dg">
+            <div class="dc v"><span class="dc-em">🥣</span><div class="dc-row"><span class="dc-name">Gazpacho</span><span class="dc-badge v">Vegan</span></div><div class="dc-sp">GAS-PAH-CHO</div><div class="dc-desc">Cold blended tomato soup from Andalusia. Tomatoes, cucumber, peppers, garlic, olive oil. Always served cold — that's intentional. Deeply refreshing in summer.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€4–8</strong></div></div></div>
+            <div class="dc v"><span class="dc-em">🥚</span><div class="dc-row"><span class="dc-name">Tortilla Española</span><span class="dc-badge v">Veg</span></div><div class="dc-sp">TOR-TEE-YA ES-PAH-NYOL-A</div><div class="dc-desc">Thick potato and egg omelette — NOT a wrap. Dense, filling, served hot or cold. Spain's national comfort food. Order at every bar you visit.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€6–12</strong></div><span class="dc-allergy">⚠ Eggs</span></div></div>
+            <div class="dc v"><span class="dc-em">🫘</span><div class="dc-row"><span class="dc-name">Cocido de Garbanzos</span><span class="dc-badge v">Veg</span></div><div class="dc-sp">KOH-SEE-DO DEH GAR-BAN-THOS</div><div class="dc-desc">Hearty chickpea stew. Ask for "sin carne" (no meat). Filling, warming, and deeply Spanish — perfect on cold days in Madrid.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€8–14</strong></div></div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr v"><span class="mh-icon">🍷</span><span class="mh-name">Tapas Hour — El Tapeo</span><span class="mh-time">6:00 – 9:00 PM</span></div>
+          <div class="dg">
+            <div class="dc v"><span class="dc-em">🥔</span><div class="dc-row"><span class="dc-name">Patatas Bravas</span><span class="dc-badge v">Vegan</span></div><div class="dc-sp">PA-TAH-TAS BRA-VAS</div><div class="dc-desc">Crispy fried potatoes with spicy brava sauce and alioli. The most-ordered tapa in Spain. Always vegetarian — every bar has their own recipe.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€4–7</strong></div></div></div>
+            <div class="dc v"><span class="dc-em">🫑</span><div class="dc-row"><span class="dc-name">Pimientos de Padrón</span><span class="dc-badge v">Vegan</span></div><div class="dc-sp">PYE-MYEN-TOS DEH PAH-DRON</div><div class="dc-desc">Pan-fried small green peppers with sea salt. Mostly mild, but one in ten is fiery hot. A fun, social Galician tapa — great with a cold caña.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€5–9</strong></div></div></div>
+            <div class="dc v"><span class="dc-em">🧀</span><div class="dc-row"><span class="dc-name">Croquetas de Queso</span><span class="dc-badge v">Veg</span></div><div class="dc-sp">KRO-KEH-TAS DEH KEH-SO</div><div class="dc-desc">Crispy fried béchamel parcels filled with manchego cheese. Ask specifically for "queso" not "jamón" (ham). Rich and impossible to stop eating.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€5–8</strong></div><span class="dc-allergy">⚠ Dairy · Gluten</span></div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr v"><span class="mh-icon">🌙</span><span class="mh-name">Dinner — Cena</span><span class="mh-time">9:00 – 11:30 PM</span></div>
+          <div class="dg">
+            <div class="dc v"><span class="dc-em">🍚</span><div class="dc-row"><span class="dc-name">Paella de Verduras</span><span class="dc-badge v">Vegan</span></div><div class="dc-sp">PA-EH-YA DEH VER-DOO-RAS</div><div class="dc-desc">Vegetable paella with saffron rice, artichokes, green beans, and peppers. Ask "¿tienen paella vegetariana?" — most restaurants have it. Worth the 20-minute wait.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€12–22</strong></div></div></div>
+            <div class="dc v"><span class="dc-em">🥗</span><div class="dc-row"><span class="dc-name">Escalivada</span><span class="dc-badge v">Vegan</span></div><div class="dc-sp">ES-KA-LEE-VAH-DA</div><div class="dc-desc">Roasted aubergine, peppers, and onions with olive oil. A Catalan classic — perfectly satisfying as a light dinner with crusty bread and wine.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€8–14</strong></div></div></div>
+            <div class="dc v"><span class="dc-em">🍮</span><div class="dc-row"><span class="dc-name">Crema Catalana</span><span class="dc-badge v">Veg</span></div><div class="dc-sp">KREH-MA KA-TA-LAH-NA</div><div class="dc-desc">Spain's crème brûlée — silky custard with a caramelised sugar crust. The classic vegetarian dessert. Order it after dinner with a digestive liqueur.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€4–8</strong></div><span class="dc-allergy">⚠ Eggs · Dairy</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NON-VEG PANEL -->
+      <div class="mpanel" id="mp-nv">
+        <div class="day-plan">
+          <div class="dp-hd nv"><div class="dp-left"><div class="dp-title">🥩 Perfect Non-Vegetarian Day in Spain</div><div class="dp-sub">Classic Spanish carnivore dining experience</div></div><span class="dp-badge">Full Meat Menu</span></div>
+          <div class="dp-grid">
+            <div class="dp-meal"><div class="dp-time">☕ Breakfast · 8–10am</div><div class="dp-dish">Bocadillo de Jamón</div><div class="dp-note">Crusty baguette + Iberian ham + espresso at a bar.</div></div>
+            <div class="dp-meal"><div class="dp-time">🍽 Lunch · 2–4pm</div><div class="dp-dish">Paella Valenciana</div><div class="dp-note">Chicken, rabbit, saffron rice. With a glass of Rioja.</div></div>
+            <div class="dp-meal"><div class="dp-time">🍷 Tapas · 7–9pm</div><div class="dp-dish">Jamón + Gambas al Ajillo</div><div class="dp-note">Iberian ham + garlic prawns sizzling in olive oil.</div></div>
+            <div class="dp-meal"><div class="dp-time">🌙 Dinner · 10pm</div><div class="dp-dish">Chuletón de Ternera</div><div class="dp-note">Massive charcoal-grilled T-bone. For the brave.</div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr nv"><span class="mh-icon">☕</span><span class="mh-name">Breakfast — Desayuno</span><span class="mh-time">7:30 – 10:30 AM</span></div>
+          <div class="dg">
+            <div class="dc nv"><span class="dc-em">🥖</span><div class="dc-row"><span class="dc-name">Bocadillo de Jamón</span><span class="dc-badge nv">Pork</span></div><div class="dc-sp">BO-KA-DEE-YO DEH HA-MON</div><div class="dc-desc">A crusty baguette stuffed with Iberian ham. The quintessential Spanish breakfast. Eaten standing at a bar with an espresso. No frills, no apologies — pure perfection.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€3–6</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🥚</span><div class="dc-row"><span class="dc-name">Huevos Rotos con Jamón</span><span class="dc-badge nv">Pork · Eggs</span></div><div class="dc-sp">WEH-VOS ROH-TOS KON HA-MON</div><div class="dc-desc">Fried eggs broken over crispy potatoes, topped with thin jamón slices. Rich, deeply satisfying, beloved across Spain as a weekend morning classic.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€6–12</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🌭</span><div class="dc-row"><span class="dc-name">Tostada con Chorizo</span><span class="dc-badge nv">Pork</span></div><div class="dc-sp">TOS-TAH-DA KON CHO-REE-SO</div><div class="dc-desc">Toasted bread topped with sliced chorizo — paprika-spiced cured pork sausage. A southern Spain morning favourite. Pairs perfectly with café con leche.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€4–7</strong></div></div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr nv"><span class="mh-icon">🍽</span><span class="mh-name">Lunch — Comida</span><span class="mh-time">2:00 – 4:30 PM</span></div>
+          <div class="dg">
+            <div class="dc nv"><span class="dc-em">🥘</span><div class="dc-row"><span class="dc-name">Paella Valenciana</span><span class="dc-badge nv">Poultry</span></div><div class="dc-sp">PA-EH-YA VA-LEN-THYA-NA</div><div class="dc-desc">The original paella: saffron rice with chicken, rabbit, green beans, and rosemary, cooked over wood fire. This is the authentic version — not the tourist seafood variation.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€14–24</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🦑</span><div class="dc-row"><span class="dc-name">Pulpo a la Gallega</span><span class="dc-badge nv">Seafood</span></div><div class="dc-sp">POOL-PO A LA GA-YEH-GA</div><div class="dc-desc">Boiled octopus on wooden boards with olive oil, sea salt, and smoked paprika. One of Spain's greatest dishes, originating from Galicia's rugged northwest coast.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€12–20</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🍖</span><div class="dc-row"><span class="dc-name">Cochinillo Asado</span><span class="dc-badge nv">Pork</span></div><div class="dc-sp">KO-CHEE-NEE-YO A-SA-DO</div><div class="dc-desc">Castilian slow-roasted suckling pig with skin so crispy it's traditionally cut with a plate. Best eaten in Segovia — a genuine once-in-a-lifetime culinary experience.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€18–35</strong></div></div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr nv"><span class="mh-icon">🍷</span><span class="mh-name">Tapas Hour — El Tapeo</span><span class="mh-time">7:00 – 10:00 PM</span></div>
+          <div class="dg">
+            <div class="dc nv"><span class="dc-em">🦐</span><div class="dc-row"><span class="dc-name">Gambas al Ajillo</span><span class="dc-badge nv">Seafood</span></div><div class="dc-sp">GAM-BAS AL A-HEE-YO</div><div class="dc-desc">Prawns sizzling in garlic olive oil with dried chillies. Always served in a clay pot, still bubbling. Order bread first — the oil is the whole point of the dish.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€8–14</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🍗</span><div class="dc-row"><span class="dc-name">Croquetas de Jamón</span><span class="dc-badge nv">Pork</span></div><div class="dc-sp">KRO-KEH-TAS DEH HA-MON</div><div class="dc-desc">Jamón-filled béchamel croquettes — crispy outside, molten creamy within. Every bar makes them differently; the quality is a great test of any kitchen.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€5–9</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🥩</span><div class="dc-row"><span class="dc-name">Jamón Ibérico de Bellota</span><span class="dc-badge nv">Pork</span></div><div class="dc-sp">HA-MON EE-BEH-REE-KO DEH BEH-YO-TA</div><div class="dc-desc">Paper-thin acorn-fed Iberian ham. One of the world's genuinely great cured meats. Always served at room temperature. Order a platter with wine, bread, and nothing else.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€12–28</strong></div></div></div>
+          </div>
+        </div>
+        <div class="meal-block">
+          <div class="meal-hdr nv"><span class="mh-icon">🌙</span><span class="mh-name">Dinner — Cena</span><span class="mh-time">9:30 – 11:30 PM</span></div>
+          <div class="dg">
+            <div class="dc nv"><span class="dc-em">🥩</span><div class="dc-row"><span class="dc-name">Chuletón de Ternera</span><span class="dc-badge nv">Beef</span></div><div class="dc-sp">CHOO-LEH-TON DEH TER-NEH-RA</div><div class="dc-desc">A colossal charcoal-grilled T-bone steak. Spain — especially Galicia — takes beef seriously. Served with fried padron peppers and patatas. Often shared between two people.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€22–45</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🐟</span><div class="dc-row"><span class="dc-name">Bacalao a la Vizcaína</span><span class="dc-badge nv">Fish</span></div><div class="dc-sp">BA-KA-LA-O A LA VIS-KA-EE-NA</div><div class="dc-desc">Salt cod in a Basque red pepper and tomato sauce. A Basque Country classic that has conquered all of Spain. Rich, complex, and deeply traditional.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€16–28</strong></div></div></div>
+            <div class="dc nv"><span class="dc-em">🫐</span><div class="dc-row"><span class="dc-name">Tarta de Santiago</span><span class="dc-badge v">Veg</span></div><div class="dc-sp">TAR-TA DEH SAN-TYAH-GO</div><div class="dc-desc">A dense almond cake from Galicia dusted with the Cross of Saint James in powdered sugar. Naturally gluten-free. The definitive dessert of northwest Spain.</div><div class="dc-foot"><div class="dc-price">Avg: <strong>€4–7</strong></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Home</button>
+    <div class="pn-center"><div class="pn-label">Page 2 of 9</div><div class="pn-dots" id="dots2"></div></div>
+    <button class="pn-btn" onclick="goNext()">Iconic Dishes →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   FOOD
+══════════════════════════════════════ -->
+<div class="page" id="page-food">
+  <div class="pg-body food-pg">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">🥘 Know What You're Eating</p>
+      <h1 class="pg-h1">Spain's Iconic Dishes</h1>
+      <p class="pg-intro">You'll see these dishes everywhere. Here's exactly what they are, how to eat them, and how to tell an authentic version from a tourist trap.</p>
+      <div class="food-grid">
+        <div class="fc"><span class="fc-em">🥘</span><div class="fc-name">Paella</div><div class="fc-region">PAHH-EH-YAH · Valencia</div><div class="fc-desc">Saffron-infused rice in a flat pan. The real Valencian version uses chicken and rabbit — not seafood. If a restaurant serves it in under 20 minutes, it's not authentic. Walk away.</div><div class="fc-tip"><strong>🌟 Insider Tip</strong>Never order alone — made for 2+ people. The crispy bottom layer (socarrat) is the most prized part. Ask if they make it fresh.</div></div>
+        <div class="fc"><span class="fc-em">🍖</span><div class="fc-name">Jamón Ibérico</div><div class="fc-region">HA-MON EE-BEH-REE-KO · Nationwide</div><div class="fc-desc">Spain's greatest treasure. Aged up to 48 months. "Bellota" = acorn-fed — the highest grade. Always served at room temperature in paper-thin slices. You'll see whole legs hanging in every bar.</div><div class="fc-tip"><strong>🌟 Insider Tip</strong>Look for black hooves (pata negra). Don't confuse with Jamón Serrano — a completely different breed and grade.</div></div>
+        <div class="fc"><span class="fc-em">🥣</span><div class="fc-name">Gazpacho</div><div class="fc-region">GAS-PAH-CHO · Andalusia</div><div class="fc-desc">Cold blended raw vegetable soup. Tomatoes, cucumber, pepper, garlic, olive oil, sherry vinegar. Always cold — if it arrives warm, something is wrong. Also try Salmorejo from Córdoba.</div><div class="fc-tip"><strong>🌟 Insider Tip</strong>In southern Spain, locals drink it from a cup like juice at breakfast. Join them — it's the culturally correct way to enjoy it.</div></div>
+        <div class="fc"><span class="fc-em">🦐</span><div class="fc-name">Gambas al Ajillo</div><div class="fc-region">GAM-BAS AL A-HEE-YO · Nationwide</div><div class="fc-desc">Prawns in garlic olive oil with dried chilli, served in a sizzling clay pot. The oil is the entire point — mop every drop up with bread. Always order bread (pan) before this dish.</div><div class="fc-tip"><strong>🌟 Insider Tip</strong>Quality bars use whole, shell-on prawns. Pre-shelled prawns in thin oil = tourist trap. Leave without ordering anything else.</div></div>
+        <div class="fc"><span class="fc-em">🦑</span><div class="fc-name">Pulpo a la Gallega</div><div class="fc-region">POOL-PO A LA GA-YEH-GA · Galicia</div><div class="fc-desc">Boiled octopus, sliced on wooden boards with olive oil, sea salt, and smoked paprika. Best in Galicia. Traditionally paired with white Albariño wine from the same region.</div><div class="fc-tip"><strong>🌟 Insider Tip</strong>Good pulpo is firm but tender — never rubbery. A rubbery texture means it was poorly cooked. Complain or don't order more from that bar.</div></div>
+        <div class="fc"><span class="fc-em">🍮</span><div class="fc-name">Churros con Chocolate</div><div class="fc-region">CHOO-RROS · Nationwide</div><div class="fc-desc">Fried dough sticks with dense dark drinking chocolate. The chocolate is thick, almost pudding-like — completely unlike hot cocoa. Eaten for breakfast, or at 4am after nightlife. Both are correct.</div><div class="fc-tip"><strong>🌟 Insider Tip</strong>Madrid's San Ginés chocolatería has been serving churros since 1894 and is open 24 hours. The queue is always worth it.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Menu Guide</button>
+    <div class="pn-center"><div class="pn-label">Page 3 of 9</div><div class="pn-dots" id="dots3"></div></div>
+    <button class="pn-btn" onclick="goNext()">Drinks Guide →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   DRINKS
+══════════════════════════════════════ -->
+<div class="page" id="page-drinks">
+  <div class="pg-body drinks-pg">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">🍷 Drinks Guide</p>
+      <h1 class="pg-h1">Raise a Glass</h1>
+      <p class="pg-intro">From world-class wines to small draught beers — know what to order and what every item on the drinks menu actually means.</p>
+      <div class="drinks-grid">
+        <div class="drc"><div class="drc-ic">☕</div><div class="drc-name">Café Solo</div><div class="drc-sp">KA-FEH SO-LO</div><div class="drc-desc">A strong espresso. The way Spain starts every morning. "Café con leche" adds warm milk. "Cortado" is espresso with a splash of milk.</div><div class="drc-tag">Order: un café solo</div></div>
+        <div class="drc"><div class="drc-ic">🍺</div><div class="drc-name">Caña</div><div class="drc-sp">KAH-NYAH</div><div class="drc-desc">A small draught beer (~200ml). The standard way Spaniards drink beer — always fresh, always cold. Locals never order pints. "Doble" is a larger size.</div><div class="drc-tag">Order: una caña</div></div>
+        <div class="drc"><div class="drc-ic">🍷</div><div class="drc-name">Rioja</div><div class="drc-sp">REE-OH-HA</div><div class="drc-desc">Spain's most celebrated red wine region. Tempranillo-based, oak-aged. Order "Reserva" for more complexity. Pairs beautifully with jamón and red meats.</div><div class="drc-tag">Order: un Rioja</div></div>
+        <div class="drc"><div class="drc-ic">🥂</div><div class="drc-name">Cava</div><div class="drc-sp">KAH-VA</div><div class="drc-desc">Spanish sparkling wine from Catalonia. Similar to Champagne but earthier, more affordable, and underrated. Order "brut" for dry. Perfect with seafood.</div><div class="drc-tag">Order: una copa de cava</div></div>
+      </div>
+      <div class="wine-block">
+        <div class="wine-block-ic">🗺️</div>
+        <div>
+          <div class="wine-block-h">Spain's Major Wine Regions — Worth Knowing</div>
+          <div class="wine-block-p">Spain has more vineyard land than any country on earth. Beyond Rioja, these are the regions that will genuinely change how you think about wine — and they're all available by the glass at most restaurants.</div>
+          <div class="wine-tags">
+            <span class="wt">🍷 Rioja — Classic reds</span>
+            <span class="wt">🥂 Cava — Sparkling</span>
+            <span class="wt">🍾 Ribera del Duero — Bold reds</span>
+            <span class="wt">🌊 Albariño / Rías Baixas — Crisp whites</span>
+            <span class="wt">🏰 Priorat — Intense, powerful</span>
+            <span class="wt">🌞 Sherry / Jerez — Fortified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Iconic Dishes</button>
+    <div class="pn-center"><div class="pn-label">Page 4 of 9</div><div class="pn-dots" id="dots4"></div></div>
+    <button class="pn-btn" onclick="goNext()">Attractions →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   ATTRACTIONS
+══════════════════════════════════════ -->
+<div class="page" id="page-attractions">
+  <div class="pg-body">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">🏛 City-by-City Guide</p>
+      <h1 class="pg-h1">Where to Go &amp; What to See</h1>
+      <p class="pg-intro">Spain's regions are dramatically different in culture, food, and architecture. Click a city below to explore its top attractions with practical insider tips.</p>
+      <div class="city-tabs-bar">
+        <button class="ctab on" onclick="swCity('madrid',this)">🏛 Madrid</button>
+        <button class="ctab" onclick="swCity('barcelona',this)">🏖 Barcelona</button>
+        <button class="ctab" onclick="swCity('seville',this)">💃 Seville</button>
+        <button class="ctab" onclick="swCity('granada',this)">🏰 Granada</button>
+      </div>
+      <div class="cpanel on" id="cp-madrid">
+        <div class="city-hero"><div class="ch-left"><div class="ch-name">Madrid</div><div class="ch-reg">Capital City · Central Spain</div><div class="ch-tags"><span class="ch-tag">Art Museums</span><span class="ch-tag">Royal Heritage</span><span class="ch-tag">Nightlife</span><span class="ch-tag">Food Scene</span></div></div><p class="ch-desc">Spain's passionate, beating heart. The city that never sleeps — quite literally. Dinner at 10pm, dancing until 6am. Museums that would make Paris jealous.</p></div>
+        <div><div class="at"><div class="at-ic">🎨</div><div><div class="at-name">Museo del Prado</div><div class="at-info">One of the world's great art museums. Velázquez, Goya, El Greco. Allow 3+ hours minimum. The Goya Black Paintings alone are worth the trip.</div><div class="at-tip">💡 Free after 6 PM weekdays and all day Sunday. Book online to skip the queue.</div></div></div><div class="at"><div class="at-ic">🌳</div><div><div class="at-name">Parque del Retiro</div><div class="at-info">Madrid's beloved urban park. Rowboats on the lake, Crystal Palace, street performers. Perfect Sunday morning ritual for locals.</div><div class="at-tip">💡 Free entry. Visit the Rose Garden in spring. Busiest Sunday afternoons — go early.</div></div></div><div class="at"><div class="at-ic">👑</div><div><div class="at-name">Palacio Real</div><div class="at-info">Europe's largest royal palace by floor area. Lavish throne room, royal armory, sweeping gardens. The royal family doesn't actually live here.</div><div class="at-tip">💡 Free for EU citizens. Changing of the Guard: Wednesdays at noon, impressive ceremony.</div></div></div></div>
+        <div><div class="at"><div class="at-ic">🏟️</div><div><div class="at-name">Plaza Mayor &amp; Mercado San Miguel</div><div class="at-info">The grand historic square surrounded by bars, and the covered gourmet market next door full of pintxos, jamón, and seafood.</div><div class="at-tip">💡 Start at the market for tapas, then explore the surrounding streets of the old city at night.</div></div></div><div class="at"><div class="at-ic">🎭</div><div><div class="at-name">Malasaña &amp; Chueca Neighbourhoods</div><div class="at-info">Madrid's coolest neighbourhoods. Independent shops, street art, the best café culture, and the city's most vibrant nightlife scene.</div><div class="at-tip">💡 Go at night — these areas don't wake up until 10pm. Sunday brunch here is a local institution.</div></div></div><div class="at"><div class="at-ic">🍷</div><div><div class="at-name">La Latina Tapas Bars</div><div class="at-info">Madrid's best neighbourhood for tapas. A labyrinth of historic bars along Calle Cava Baja and surrounding streets — all within walking distance.</div><div class="at-tip">💡 Come hungry on a Friday or Saturday. Start at Bar El Viajero and explore from there.</div></div></div></div>
+      </div>
+      <div class="cpanel" id="cp-barcelona">
+        <div class="city-hero"><div class="ch-left"><div class="ch-name">Barcelona</div><div class="ch-reg">Catalonia · Northeast Spain</div><div class="ch-tags"><span class="ch-tag">Gaudí Architecture</span><span class="ch-tag">Beach</span><span class="ch-tag">Catalan Culture</span><span class="ch-tag">Design</span></div></div><p class="ch-desc">Where Gaudí's impossible dreams became concrete reality. A city of contradictions — ancient Gothic Quarter meets cutting-edge design, sea meets mountain.</p></div>
+        <div><div class="at"><div class="at-ic">⛪</div><div><div class="at-name">La Sagrada Família</div><div class="at-info">Gaudí's unfinished masterpiece, under construction since 1882. A UNESCO World Heritage Site and the most visited monument in Spain.</div><div class="at-tip">💡 Book months in advance — it sells out completely. Add the tower climb for breathtaking views.</div></div></div><div class="at"><div class="at-ic">🌿</div><div><div class="at-name">Park Güell</div><div class="at-info">Gaudí's fantastical mosaic hilltop park with panoramic views of the entire city. The central Monumental Zone requires timed entry tickets.</div><div class="at-tip">💡 Book the Monumental Zone online. The surrounding park areas are completely free to explore.</div></div></div><div class="at"><div class="at-ic">🏘️</div><div><div class="at-name">Gothic Quarter (Barri Gòtic)</div><div class="at-info">Medieval labyrinthine streets, Roman ruins beneath your feet, and atmospheric plazas. Barcelona's oldest and most captivating neighbourhood.</div><div class="at-tip">💡 Get deliberately lost — that's the correct way to experience it. Go early morning before crowds.</div></div></div></div>
+        <div><div class="at"><div class="at-ic">🛍️</div><div><div class="at-name">La Boqueria Market</div><div class="at-info">Barcelona's iconic covered food market on La Rambla. Fresh produce, seafood, pintxos, tropical fruits, and jamón as far as the eye can see.</div><div class="at-tip">💡 Touristy but worth a walk-through. Locals prefer Mercat de Santa Caterina for actual shopping.</div></div></div><div class="at"><div class="at-ic">🏖️</div><div><div class="at-name">Barceloneta Beach</div><div class="at-info">Urban beach minutes from the Gothic Quarter. Best in June and September when the water is clean and the crowds have thinned out.</div><div class="at-tip">💡 Nova Icaria beach is less crowded. The surrounding seafood restaurants are excellent.</div></div></div><div class="at"><div class="at-ic">🌃</div><div><div class="at-name">El Poblenou &amp; Eixample</div><div class="at-info">Barcelona's design-forward neighbourhoods. Modernista architecture along Passeig de Gràcia, and the city's best contemporary restaurants.</div><div class="at-tip">💡 Walk the Passeig de Gràcia for the "Block of Discord" — three rival Modernista buildings on the same block.</div></div></div></div>
+      </div>
+      <div class="cpanel" id="cp-seville">
+        <div class="city-hero"><div class="ch-left"><div class="ch-name">Seville</div><div class="ch-reg">Andalusia · Southern Spain</div><div class="ch-tags"><span class="ch-tag">Flamenco Birthplace</span><span class="ch-tag">Moorish History</span><span class="ch-tag">April Fair</span><span class="ch-tag">Tapas Culture</span></div></div><p class="ch-desc">The soul of Andalusia. Where flamenco was born, where Moorish architecture still dazzles, and where every evening feels like a performance.</p></div>
+        <div><div class="at"><div class="at-ic">🕌</div><div><div class="at-name">Real Alcázar</div><div class="at-info">A stunning royal palace complex blending Moorish, Gothic, and Renaissance architecture. Still used by the Spanish royal family. Featured in Game of Thrones as Dorne.</div><div class="at-tip">💡 Book months ahead — it sells out completely. Tuesday mornings are the quietest time to visit.</div></div></div><div class="at"><div class="at-ic">⛩️</div><div><div class="at-name">Cathedral &amp; Giralda Tower</div><div class="at-info">The world's largest Gothic cathedral. Columbus is buried here. Climb the Giralda (it's a ramp, not stairs) for breathtaking city views over the rooftops.</div><div class="at-tip">💡 Free for EU citizens Monday mornings. The Giralda ramp was designed for horses — a fun fact for your climb.</div></div></div><div class="at"><div class="at-ic">💃</div><div><div class="at-name">Live Flamenco Show</div><div class="at-info">Seville is flamenco's birthplace. A real tablao performance is intensely emotional — raw guitar, haunting vocals, and passionate dance. Not to be missed.</div><div class="at-tip">💡 Authentic venues: Casa de la Memoria, La Casa del Flamenco. Book ahead. Avoid tourist street shows.</div></div></div></div>
+        <div><div class="at"><div class="at-ic">🌹</div><div><div class="at-name">Barrio Santa Cruz</div><div class="at-info">The old Jewish quarter — narrow white-washed streets, orange trees, hidden plazas, and some of the best tapas bars in the city.</div><div class="at-tip">💡 Get lost here at dusk. The smell of orange blossom in spring is unlike anything else in the world.</div></div></div><div class="at"><div class="at-ic">🌉</div><div><div class="at-name">Triana Neighbourhood</div><div class="at-info">The authentic heart of Seville, across the river. Traditional ceramics workshops, flamenco culture, and the local tapas bar scene without any tourists.</div><div class="at-tip">💡 This is where locals eat. Cross the Triana Bridge and turn right — that street alone has incredible bars.</div></div></div></div>
+      </div>
+      <div class="cpanel" id="cp-granada">
+        <div class="city-hero"><div class="ch-left"><div class="ch-name">Granada</div><div class="ch-reg">Andalusia · Southern Spain</div><div class="ch-tags"><span class="ch-tag">La Alhambra</span><span class="ch-tag">Free Tapas</span><span class="ch-tag">Moorish Legacy</span><span class="ch-tag">University City</span></div></div><p class="ch-desc">Where Moorish Spain lives on. The Alhambra is worth the trip alone, but Granada's free tapas culture and Albaicín quarter make it unmissable.</p></div>
+        <div><div class="at"><div class="at-ic">🏰</div><div><div class="at-name">La Alhambra</div><div class="at-info">Spain's most visited monument. A breathtaking Moorish palace and fortress complex — intricate geometric tilework, serene water gardens, mountain backdrops.</div><div class="at-tip">💡 Buy tickets weeks or months in advance — they sell out completely. Visit at golden hour for magical light.</div></div></div><div class="at"><div class="at-ic">🕌</div><div><div class="at-name">Albaicín Quarter</div><div class="at-info">The ancient Moorish neighbourhood. Narrow cobbled streets, white houses, traditional tea shops (teterías), and stunning views across to the Alhambra.</div><div class="at-tip">💡 Sunset from Mirador de San Nicolás is one of Spain's great views. Arrive 45 minutes early.</div></div></div><div class="at"><div class="at-ic">🥘</div><div><div class="at-name">Granada's Free Tapas Culture</div><div class="at-info">Granada is unique in Spain — every drink automatically comes with a free tapa, no asking required. The tapa gets bigger and better the more rounds you order.</div><div class="at-tip">💡 Best bars in Realejo district. 4–5 bars = a full meal. Budget just €15 per person for a generous evening.</div></div></div></div>
+        <div><div class="at"><div class="at-ic">☕</div><div><div class="at-name">Teterías of the Albaicín</div><div class="at-info">Traditional Moorish tea houses offering dozens of varieties of mint tea, shisha, and Moroccan pastries. A completely different cultural experience within Spain.</div><div class="at-tip">💡 Walk up the Calle Calderería Nueva — the entire street is lined with authentic teterías.</div></div></div><div class="at"><div class="at-ic">❄️</div><div><div class="at-name">Sierra Nevada Day Trip</div><div class="at-info">Europe's southernmost ski resort is just 30km from Granada. In winter, you can ski in the morning and eat tapas in 20°C sunshine by the afternoon.</div><div class="at-tip">💡 Buses run directly from Granada city centre. Book accommodation weeks ahead if skiing.</div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Drinks Guide</button>
+    <div class="pn-center"><div class="pn-label">Page 5 of 9</div><div class="pn-dots" id="dots5"></div></div>
+    <button class="pn-btn" onclick="goNext()">Live Translator →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   TRANSLATOR
+══════════════════════════════════════ -->
+<div class="page" id="page-translator">
+  <div class="pg-body t-pg">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">🌐 Spanish ↔ English Phrase Guide</p>
+      <h1 class="pg-h1">Common Traveller Phrases</h1>
+      <p class="pg-intro">Browse phrases by category. Click any card to reveal the translation and phonetic guide, then tap 🔊 to hear it spoken aloud in the correct accent.</p>
+
+      <div class="t-dirbar">
+        <div class="t-lang" id="tSrcLbl">🇬🇧 English</div>
+        <button class="swap-btn" onclick="tSwap()" title="Swap direction">⇄</button>
+        <div class="t-lang tgt" id="tTgtLbl">🇪🇸 Español</div>
+      </div>
+
+      <div class="t-cats" id="tCats"></div>
+      <div class="t-cards" id="tCards"></div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Attractions</button>
+    <div class="pn-center"><div class="pn-label">Page 6 of 9</div><div class="pn-dots" id="dots6"></div></div>
+    <button class="pn-btn" onclick="goNext()">Culture &amp; Etiquette →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   ETIQUETTE
+══════════════════════════════════════ -->
+<div class="page" id="page-etiquette">
+  <div class="pg-body etiq-pg">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">🎭 Culture &amp; Etiquette</p>
+      <h1 class="pg-h1">Know Before You Go</h1>
+      <p class="pg-intro">Spain operates on its own rhythm. Understanding local customs will transform your experience from tourist to genuine traveller.</p>
+      <div class="tips-grid">
+        <div class="tc"><div class="tc-n">01</div><div class="tc-h">The Spanish Schedule</div><div class="tc-p">Lunch at 2–4 PM. Dinner at 9–11 PM. Siesta 2–5 PM. Bars stay open until 2–3 AM. Don't show up to a restaurant at 7 PM — it won't be open or will be completely empty. Adapt your body clock on Day 1 and thank yourself for it.</div></div>
+        <div class="tc"><div class="tc-n">02</div><div class="tc-h">Greetings</div><div class="tc-p">Two kisses on the cheeks — left first, then right. Between women, and between men and women when meeting or saying goodbye. Men typically shake hands. Don't hesitate or pull away — it's warmth, not intimacy. Refusing is mildly rude.</div></div>
+        <div class="tc"><div class="tc-n">03</div><div class="tc-h">Tipping Culture</div><div class="tc-p">Tipping is not obligatory in Spain. Leave a few coins if you're happy, or simply round up the bill. 10% is considered generous for excellent service. Never tip at the bar for a quick coffee or beer. In Granada where tapas are free, leave something extra.</div></div>
+        <div class="tc"><div class="tc-n">04</div><div class="tc-h">Volume &amp; Energy</div><div class="tc-p">Spaniards are expressive, passionate, and loud — and that's a genuine cultural compliment. Restaurants are noisy. Streets are lively until midnight. Quiet, solitary eating is unusual and slightly odd. Embrace the volume — you are alive in Spain.</div></div>
+        <div class="tc"><div class="tc-n">05</div><div class="tc-h">Dress Code</div><div class="tc-p">Cover shoulders and knees when entering churches — even in summer heat. Carry a light scarf. Beachwear belongs only on the beach — walking through city streets in swimwear is both rude and actually illegal in some coastal towns. Spaniards dress well; a little effort is noticed and appreciated.</div></div>
+        <div class="tc"><div class="tc-n">06</div><div class="tc-h">Requesting the Bill</div><div class="tc-p">The bill will never arrive until you ask for it. Wave the waiter over and say "La cuenta, por favor." Don't be in a rush — meals in Spain are social events, not transactions. Lingering at the table for two hours after eating is completely normal and even expected.</div></div>
+      </div>
+      <div class="sdiv"><div class="sdiv-line"></div><span class="sdiv-lbl">Regional differences to know</span><div class="sdiv-line"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);">
+        <div class="tc" style="background:rgba(255,255,255,.04);"><div class="tc-h" style="font-size:.95rem;">Catalonia (Barcelona)</div><div class="tc-p" style="font-size:.82rem;">Don't assume everyone speaks Spanish. Many Barcelonans prefer Catalan. Try "Gràcies" (thank you in Catalan) — it goes a long way toward being welcomed warmly.</div></div>
+        <div class="tc" style="background:rgba(255,255,255,.04);"><div class="tc-h" style="font-size:.95rem;">Basque Country</div><div class="tc-p" style="font-size:.82rem;">Entirely different culture from the rest of Spain. The pintxos (pincho) bar culture replaces tapas here. Bars close early — get your food in by 9pm. Quality is extraordinary.</div></div>
+        <div class="tc" style="background:rgba(255,255,255,.04);"><div class="tc-h" style="font-size:.95rem;">Andalusia (South)</div><div class="tc-p" style="font-size:.82rem;">The warmest, most gregarious region. Strangers talk to you. Flamenco is everywhere. The pace is slowest here and the nights are latest. Free tapas in Granada are a genuine local institution, not a tourist gimmick.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Translator</button>
+    <div class="pn-center"><div class="pn-label">Page 7 of 9</div><div class="pn-dots" id="dots7"></div></div>
+    <button class="pn-btn" onclick="goNext()">Essential Phrases →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   PHRASES
+══════════════════════════════════════ -->
+<div class="page" id="page-phrases">
+  <div class="pg-body phrases-pg">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">🗣 Language Guide</p>
+      <h1 class="pg-h1">Essential Spanish Phrases</h1>
+      <p class="pg-intro">Locals genuinely love when visitors try Spanish. Even a handful of words earns goodwill, smiles, and occasionally better service and bigger free tapas in Granada.</p>
+      <div class="ph-filter">
+        <button class="phf on" onclick="filterPh('all',this)">All Phrases</button>
+        <button class="phf" onclick="filterPh('food',this)">🍽 Food &amp; Drink</button>
+        <button class="phf" onclick="filterPh('nav',this)">📍 Navigation</button>
+        <button class="phf" onclick="filterPh('social',this)">👋 Social</button>
+        <button class="phf" onclick="filterPh('emergency',this)">🚨 Emergency</button>
+      </div>
+      <div class="ph-grid">
+        <div class="pc" data-cat="social"><div class="pc-sp">Hola / Buenos días</div><div class="pc-en">Hello / Good morning</div><div class="pc-ph">OH-la / BWEH-nos DEE-as</div><span class="pc-cat-tag">Social</span></div>
+        <div class="pc" data-cat="social"><div class="pc-sp">Por favor / Gracias</div><div class="pc-en">Please / Thank you</div><div class="pc-ph">Por fa-VOR / GRA-thee-as</div><span class="pc-cat-tag">Social</span></div>
+        <div class="pc" data-cat="social"><div class="pc-sp">De nada / Lo siento</div><div class="pc-en">You're welcome / I'm sorry</div><div class="pc-ph">Deh NAH-da / Lo SYEN-to</div><span class="pc-cat-tag">Social</span></div>
+        <div class="pc" data-cat="social"><div class="pc-sp">Perdona / Perdone</div><div class="pc-en">Excuse me (casual / formal)</div><div class="pc-ph">Per-DON-a / Per-DON-eh</div><span class="pc-cat-tag">Social</span></div>
+        <div class="pc" data-cat="food"><div class="pc-sp">La cuenta, por favor</div><div class="pc-en">The bill, please</div><div class="pc-ph">La KWEN-ta por fa-VOR</div><span class="pc-cat-tag">Food</span></div>
+        <div class="pc" data-cat="food"><div class="pc-sp">Una caña, por favor</div><div class="pc-en">A small beer, please</div><div class="pc-ph">OO-na KAH-nya por fa-VOR</div><span class="pc-cat-tag">Food</span></div>
+        <div class="pc" data-cat="food"><div class="pc-sp">¿Tiene algo vegetariano?</div><div class="pc-en">Do you have vegetarian options?</div><div class="pc-ph">TYE-neh AL-go veh-heh-ta-RYA-no?</div><span class="pc-cat-tag">Food</span></div>
+        <div class="pc" data-cat="food"><div class="pc-sp">Sin carne, por favor</div><div class="pc-en">Without meat, please</div><div class="pc-ph">Seen KAR-neh por fa-VOR</div><span class="pc-cat-tag">Food</span></div>
+        <div class="pc" data-cat="food"><div class="pc-sp">¡Qué rico! / ¡Salud!</div><div class="pc-en">How delicious! / Cheers!</div><div class="pc-ph">Keh REE-ko / Sa-LOOD</div><span class="pc-cat-tag">Food</span></div>
+        <div class="pc" data-cat="food"><div class="pc-sp">¿Cuánto cuesta?</div><div class="pc-en">How much does this cost?</div><div class="pc-ph">KWAN-to KWES-ta?</div><span class="pc-cat-tag">Food</span></div>
+        <div class="pc" data-cat="nav"><div class="pc-sp">¿Dónde está…?</div><div class="pc-en">Where is…?</div><div class="pc-ph">DON-deh es-TA?</div><span class="pc-cat-tag">Navigation</span></div>
+        <div class="pc" data-cat="nav"><div class="pc-sp">¿Cómo llego a…?</div><div class="pc-en">How do I get to…?</div><div class="pc-ph">KOH-mo YEH-go ah?</div><span class="pc-cat-tag">Navigation</span></div>
+        <div class="pc" data-cat="nav"><div class="pc-sp">A la izquierda / derecha</div><div class="pc-en">To the left / right</div><div class="pc-ph">Ah la is-KYER-da / de-REH-cha</div><span class="pc-cat-tag">Navigation</span></div>
+        <div class="pc" data-cat="nav"><div class="pc-sp">¿Hablas inglés?</div><div class="pc-en">Do you speak English?</div><div class="pc-ph">AH-blas in-GLES?</div><span class="pc-cat-tag">Navigation</span></div>
+        <div class="pc" data-cat="emergency"><div class="pc-sp">Necesito ayuda</div><div class="pc-en">I need help</div><div class="pc-ph">Neh-SEH-si-to ah-YOO-da</div><span class="pc-cat-tag">Emergency</span></div>
+        <div class="pc" data-cat="emergency"><div class="pc-sp">Llame a la policía</div><div class="pc-en">Call the police</div><div class="pc-ph">YAH-meh ah la po-li-SEE-a</div><span class="pc-cat-tag">Emergency</span></div>
+        <div class="pc" data-cat="emergency"><div class="pc-sp">Necesito un médico</div><div class="pc-en">I need a doctor</div><div class="pc-ph">Neh-SEH-si-to oon MEH-di-ko</div><span class="pc-cat-tag">Emergency</span></div>
+        <div class="pc" data-cat="social"><div class="pc-sp">No hablo español</div><div class="pc-en">I don't speak Spanish</div><div class="pc-ph">No AH-blo es-PAN-yol</div><span class="pc-cat-tag">Social</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Etiquette</button>
+    <div class="pn-center"><div class="pn-label">Page 8 of 9</div><div class="pn-dots" id="dots8"></div></div>
+    <button class="pn-btn" onclick="goNext()">When to Visit →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   SEASONS
+══════════════════════════════════════ -->
+<div class="page" id="page-seasons">
+  <div class="pg-body seas-pg">
+    <div class="wrap pg-pad">
+      <p class="eyebrow">📅 Planning Your Trip</p>
+      <h1 class="pg-h1">Best Time to Visit Spain</h1>
+      <p class="pg-intro">Spain's climate varies dramatically from north to south. Here's what to expect season by season — and a month-by-month quality rating to help you plan.</p>
+      <div class="seas-cards">
+        <div class="sc spring">
+          <div class="sc-hd"><div class="sc-top"><div class="sc-ic">🌸</div><div><div class="sc-name">Spring</div><div class="sc-months">March · April · May</div></div></div><div class="sc-rating">⭐⭐⭐⭐⭐ Best Season</div></div>
+          <div class="sc-body"><div class="sc-desc">Near-perfect conditions everywhere in Spain. Seville's Semana Santa (Holy Week) and the April Fair are among the greatest cultural events in Europe. Wildflowers carpet Andalusia. Fewer tourists than summer, better prices, and comfortable temperatures throughout the country.</div><div class="sc-facts"><span class="sc-fact">15–25°C</span><span class="sc-fact">Fewer crowds</span><span class="sc-fact">Great value</span><span class="sc-fact">Wildflowers</span><span class="sc-fact">Semana Santa</span></div></div>
+        </div>
+        <div class="sc summer">
+          <div class="sc-hd"><div class="sc-top"><div class="sc-ic">☀️</div><div><div class="sc-name">Summer</div><div class="sc-months">June · July · August</div></div></div><div class="sc-rating">⭐⭐⭐ Peak Season</div></div>
+          <div class="sc-body"><div class="sc-desc">Beaches are at their absolute best. Interior Spain is brutally hot — Madrid and Seville regularly hit 40°C+. Running of the Bulls in Pamplona runs July 7–14. Extremely crowded and expensive everywhere. Book everything months in advance if visiting in summer.</div><div class="sc-facts"><span class="sc-fact">25–42°C</span><span class="sc-fact">Very crowded</span><span class="sc-fact">Higher prices</span><span class="sc-fact">Best beaches</span><span class="sc-fact">San Fermín</span></div></div>
+        </div>
+        <div class="sc autumn">
+          <div class="sc-hd"><div class="sc-top"><div class="sc-ic">🍂</div><div><div class="sc-name">Autumn</div><div class="sc-months">Sep · Oct · November</div></div></div><div class="sc-rating">⭐⭐⭐⭐⭐ Hidden Gem</div></div>
+          <div class="sc-body"><div class="sc-desc">Spain's best-kept secret. Warm comfortable days, cool evenings, harvest festivals, and wine routes through La Rioja at their most beautiful. Far fewer tourists than summer. The best value hotels and flights of the entire year. Still warm enough to swim in September.</div><div class="sc-facts"><span class="sc-fact">16–28°C</span><span class="sc-fact">Thin crowds</span><span class="sc-fact">Best prices</span><span class="sc-fact">Harvest season</span><span class="sc-fact">Wine routes</span></div></div>
+        </div>
+        <div class="sc winter">
+          <div class="sc-hd"><div class="sc-top"><div class="sc-ic">❄️</div><div><div class="sc-name">Winter</div><div class="sc-months">Dec · January · Feb</div></div></div><div class="sc-rating">⭐⭐⭐ Festive</div></div>
+          <div class="sc-body"><div class="sc-desc">Cities become festive and quiet. Museums are empty, queues vanish. Southern Spain stays genuinely mild (14–18°C). The Three Kings Parade on January 5th is the most important cultural event of the Spanish Christmas calendar. Sierra Nevada ski resort is 30km from Granada.</div><div class="sc-facts"><span class="sc-fact">8–18°C</span><span class="sc-fact">No queues</span><span class="sc-fact">Christmas magic</span><span class="sc-fact">Three Kings</span><span class="sc-fact">Skiing</span></div></div>
+        </div>
+      </div>
+      <div class="sdiv"><div class="sdiv-line"></div><span class="sdiv-lbl">Month-by-month quality guide</span><div class="sdiv-line"></div></div>
+      <div class="month-strip">
+        <div class="ms ok"><div class="ms-name">Jan</div><div class="ms-bar"></div></div>
+        <div class="ms ok"><div class="ms-name">Feb</div><div class="ms-bar"></div></div>
+        <div class="ms good"><div class="ms-name">Mar</div><div class="ms-bar"></div></div>
+        <div class="ms great"><div class="ms-name">Apr</div><div class="ms-bar"></div></div>
+        <div class="ms great"><div class="ms-name">May</div><div class="ms-bar"></div></div>
+        <div class="ms good"><div class="ms-name">Jun</div><div class="ms-bar"></div></div>
+        <div class="ms busy"><div class="ms-name">Jul</div><div class="ms-bar"></div></div>
+        <div class="ms busy"><div class="ms-name">Aug</div><div class="ms-bar"></div></div>
+        <div class="ms great"><div class="ms-name">Sep</div><div class="ms-bar"></div></div>
+        <div class="ms great"><div class="ms-name">Oct</div><div class="ms-bar"></div></div>
+        <div class="ms good"><div class="ms-name">Nov</div><div class="ms-bar"></div></div>
+        <div class="ms ok"><div class="ms-name">Dec</div><div class="ms-bar"></div></div>
+      </div>
+      <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.8rem;">
+        <div style="display:flex;align-items:center;gap:.4rem;"><div style="width:10px;height:10px;background:#4CAF50;border-radius:2px;"></div><span style="font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:#888;">Ideal</span></div>
+        <div style="display:flex;align-items:center;gap:.4rem;"><div style="width:10px;height:10px;background:#FFC107;border-radius:2px;"></div><span style="font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:#888;">Good</span></div>
+        <div style="display:flex;align-items:center;gap:.4rem;"><div style="width:10px;height:10px;background:#ccc;border-radius:2px;"></div><span style="font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:#888;">Acceptable</span></div>
+        <div style="display:flex;align-items:center;gap:.4rem;"><div style="width:10px;height:10px;background:#ef9a9a;border-radius:2px;"></div><span style="font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:#888;">Very Busy / Hot</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← Phrases</button>
+    <div class="pn-center"><div class="pn-label">Page 9 of 9</div><div class="pn-dots" id="dots9"></div></div>
+    <button class="pn-btn" onclick="goNext()">Getting Around →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+   TRANSPORT
+══════════════════════════════════════ -->
+<div class="page" id="page-transport">
+  <div class="pg-body trans-pg-wrap">
+    <div class="wrap pg-pad">
+      <p class="eyebrow" style="color:var(--terra);">🚄 Getting Around Spain</p>
+      <h1 class="pg-h1">Transport Guide</h1>
+      <p class="pg-intro">Spain has world-class infrastructure. Here's how to navigate efficiently — between cities and within them — without wasting money or time.</p>
+      <div class="t-cards">
+        <div class="trc">
+          <div class="trc-ic">🚄</div>
+          <div class="trc-n">AVE High-Speed Rail</div>
+          <div class="trc-p">Spain's AVE network is one of the world's best high-speed rail systems. Trains are fast, comfortable, and punctual.</div>
+          <div class="trc-tips">
+            <div class="trc-tip-item">Madrid to Barcelona: <strong>2.5 hours</strong></div>
+            <div class="trc-tip-item">Madrid to Seville: <strong>2.5 hours</strong></div>
+            <div class="trc-tip-item">Madrid to Valencia: <strong>1.5 hours</strong></div>
+            <div class="trc-tip-item">Book via <strong>renfe.com</strong> or Trainline. Book 2–3 weeks ahead for best fares.</div>
+          </div>
+        </div>
+        <div class="trc">
+          <div class="trc-ic">🚇</div>
+          <div class="trc-n">City Metro &amp; Bus</div>
+          <div class="trc-p">Madrid and Barcelona have excellent, affordable metro systems that cover all major tourist areas.</div>
+          <div class="trc-tips">
+            <div class="trc-tip-item">Buy a <strong>10-trip card (bono)</strong> for big savings over single tickets</div>
+            <div class="trc-tip-item">Taxis are metered, reliable, and affordable by European standards</div>
+            <div class="trc-tip-item"><strong>Uber and Cabify</strong> work in all major cities</div>
+            <div class="trc-tip-item">Old town areas: <strong>walking is always best</strong></div>
+          </div>
+        </div>
+        <div class="trc">
+          <div class="trc-ic">✈️</div>
+          <div class="trc-n">Domestic Flights</div>
+          <div class="trc-p">Essential for islands and some northern destinations. Often comparable in price to trains when booked in advance.</div>
+          <div class="trc-tips">
+            <div class="trc-tip-item"><strong>Canary Islands</strong> and Balearics require flights</div>
+            <div class="trc-tip-item">Airlines: Iberia, Vueling, Ryanair, Volotea</div>
+            <div class="trc-tip-item">Compare with trains — factor in full <strong>door-to-door time</strong></div>
+            <div class="trc-tip-item">Madrid Barajas (MAD) is the main international hub</div>
+          </div>
+        </div>
+      </div>
+      <div class="sdiv"><div class="sdiv-line"></div><span class="sdiv-lbl">Quick tips for getting around</span><div class="sdiv-line"></div></div>
+      <div class="qt-grid">
+        <div class="qt"><div class="qt-ic">🎫</div><div class="qt-h">Book Trains Early</div><div class="qt-p">AVE fares increase significantly closer to departure. Book 2–4 weeks ahead for the best prices on popular routes.</div></div>
+        <div class="qt"><div class="qt-ic">🏨</div><div class="qt-h">Stay Central</div><div class="qt-p">In Spanish cities, staying in or near the historic centre means you can walk almost everywhere and save on transport entirely.</div></div>
+        <div class="qt"><div class="qt-ic">🚲</div><div class="qt-h">Bike Sharing</div><div class="qt-p">Madrid, Barcelona, and Seville all have excellent public bike-sharing systems (BiciMAD, Bicing, SEVici) for flat city exploration.</div></div>
+        <div class="qt"><div class="qt-ic">🗺️</div><div class="qt-h">Download Offline Maps</div><div class="qt-p">Download Google Maps or Maps.me offline for your Spanish cities before arriving. Old town areas can confuse GPS and data can be expensive.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-nav">
+    <button class="pn-btn" onclick="goPrev()">← When to Visit</button>
+    <div class="pn-center"><div class="pn-label">You've completed the guide!</div><div class="pn-dots" id="dots10"></div></div>
+    <button class="pn-btn" onclick="go('home')">🏠 Back to Home</button>
+  </div>
+</div>
+
+</main>
+
+<button class="mob-fab" onclick="toggleSB()">☰</button>
+
+<script>
+// ═══════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════
+const PAGES = ['home','menu','food','drinks','attractions','translator','etiquette','phrases','seasons','transport'];
+const PAGE_TITLES = {home:'Home',menu:'Menu Guide',food:'Iconic Dishes',drinks:'Drinks Guide',attractions:'Attractions',translator:'Live Translator',etiquette:'Culture & Etiquette',phrases:'Essential Phrases',seasons:'When to Visit',transport:'Getting Around'};
+const PAGE_NAV_LABELS = {home:'Home',menu:'Menu Guide',food:'Iconic Dishes',drinks:'Drinks',attractions:'Attractions',translator:'Translator',etiquette:'Etiquette',phrases:'Phrases',seasons:'Seasons',transport:'Transport'};
+let cur = 'home';
+
+function go(id) {
+  document.getElementById('page-'+cur).classList.remove('on');
+  document.getElementById('page-'+id).classList.add('on');
+  window.scrollTo(0,0);
+  cur = id;
+  // Sidebar
+  document.querySelectorAll('.sb-btn').forEach(b => {
+    b.classList.toggle('on', b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+id+"'"));
+  });
+  // Progress
+  const idx = PAGES.indexOf(id);
+  const pct = Math.round((idx+1)/PAGES.length*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('sbPct').textContent = pct+'%';
+  // Breadcrumb
+  document.getElementById('bcPage').textContent = PAGE_TITLES[id];
+  // Render dots on all dot containers
+  document.querySelectorAll('[id^="dots"]').forEach(el => renderDots(el, idx));
+  if(window.innerWidth < 1000) closeSB();
+}
+
+function renderDots(container, activeIdx) {
+  if(!container) return;
+  container.innerHTML = '';
+  PAGES.forEach((p,i) => {
+    const d = document.createElement('button');
+    d.className = 'pn-dot' + (i===activeIdx?' on':'');
+    d.title = PAGE_TITLES[p];
+    d.onclick = () => go(p);
+    container.appendChild(d);
+  });
+}
+
+function goNext() {
+  const i = PAGES.indexOf(cur);
+  if(i < PAGES.length-1) go(PAGES[i+1]);
+}
+function goPrev() {
+  const i = PAGES.indexOf(cur);
+  if(i > 0) go(PAGES[i-1]);
+}
+
+// Init dots
+const initIdx = PAGES.indexOf(cur);
+document.querySelectorAll('[id^="dots"]').forEach(el => renderDots(el, initIdx));
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if(e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if(e.key === 'ArrowRight') goNext();
+  if(e.key === 'ArrowLeft') goPrev();
+});
+
+// ═══════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════
+function toggleSB() {
+  document.getElementById('sidebar').classList.toggle('on');
+  document.getElementById('overlay').classList.toggle('on');
+}
+function closeSB() {
+  document.getElementById('sidebar').classList.remove('on');
+  document.getElementById('overlay').classList.remove('on');
+}
+
+// ═══════════════════════════════════════
+// MENU TABS
+// ═══════════════════════════════════════
+function swMenu(type, btn) {
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.mpanel').forEach(p => p.classList.remove('on'));
+  document.getElementById('mp-'+type).classList.add('on');
+}
+
+// ═══════════════════════════════════════
+// CITY TABS
+// ═══════════════════════════════════════
+function swCity(city, btn) {
+  document.querySelectorAll('.ctab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.cpanel').forEach(p => p.classList.remove('on'));
+  document.getElementById('cp-'+city).classList.add('on');
+}
+
+// ═══════════════════════════════════════
+// PHRASE FILTER
+// ═══════════════════════════════════════
+function filterPh(cat, btn) {
+  document.querySelectorAll('.phf').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pc').forEach(card => {
+    card.classList.toggle('ph-hidden', cat !== 'all' && card.dataset.cat !== cat);
+  });
+}
+
+// ═══════════════════════════════════════
+// TRANSLATOR — PHRASE BROWSER ONLY
+// ═══════════════════════════════════════
+let tDir = 'en-es';
+let activeCat = 'all';
+
+const PHRASES = [
+  // Basics
+  {cat:'Basics',en:'Hello',es:'Hola',ph:'OH-la'},
+  {cat:'Basics',en:'Good morning',es:'Buenos días',ph:'BWEH-nos DEE-as'},
+  {cat:'Basics',en:'Good evening',es:'Buenas noches',ph:'BWEH-nas NO-ches'},
+  {cat:'Basics',en:'Please',es:'Por favor',ph:'Por fa-VOR'},
+  {cat:'Basics',en:'Thank you',es:'Gracias',ph:'GRA-thee-as'},
+  {cat:'Basics',en:'You\'re welcome',es:'De nada',ph:'Deh NAH-da'},
+  {cat:'Basics',en:'Excuse me',es:'Perdona',ph:'Per-DON-a'},
+  {cat:'Basics',en:'I\'m sorry',es:'Lo siento',ph:'Lo SYEN-to'},
+  {cat:'Basics',en:'Yes / No',es:'Sí / No',ph:'See / No'},
+  // Food & Restaurant
+  {cat:'Food',en:'The bill, please',es:'La cuenta, por favor',ph:'La KWEN-ta por fa-VOR'},
+  {cat:'Food',en:'A table for two, please',es:'Una mesa para dos, por favor',ph:'OO-na MEH-sa PA-ra dos por fa-VOR'},
+  {cat:'Food',en:'What do you recommend?',es:'¿Qué recomienda?',ph:'Keh reh-ko-MYEN-da?'},
+  {cat:'Food',en:'That was delicious!',es:'¡Estaba delicioso!',ph:'Es-TAH-ba deh-lee-THYO-so'},
+  {cat:'Food',en:'Do you have vegetarian food?',es:'¿Tiene comida vegetariana?',ph:'TYE-neh ko-MEE-da veh-heh-ta-RYA-na?'},
+  {cat:'Food',en:'Without meat, please',es:'Sin carne, por favor',ph:'Seen KAR-neh por fa-VOR'},
+  {cat:'Food',en:'I am allergic to nuts',es:'Soy alérgico a los frutos secos',ph:'Soy a-LER-hee-ko a los FROO-tos SEH-kos'},
+  {cat:'Food',en:'A beer, please',es:'Una caña, por favor',ph:'OO-na KAH-nya por fa-VOR'},
+  {cat:'Food',en:'Cheers!',es:'¡Salud!',ph:'Sa-LOOD'},
+  {cat:'Food',en:'How delicious!',es:'¡Qué rico!',ph:'Keh REE-ko'},
+  // Directions
+  {cat:'Directions',en:'Where is the bathroom?',es:'¿Dónde está el baño?',ph:'DON-deh es-TA el BAH-nyo?'},
+  {cat:'Directions',en:'Where is the nearest metro?',es:'¿Dónde está el metro más cercano?',ph:'DON-deh es-TA el MEH-tro mas ser-KA-no?'},
+  {cat:'Directions',en:'How do I get to…?',es:'¿Cómo llego a…?',ph:'KO-mo YEH-go a?'},
+  {cat:'Directions',en:'Turn left / right',es:'Gire a la izquierda / derecha',ph:'HEE-reh a la is-KYER-da / deh-REH-cha'},
+  {cat:'Directions',en:'Is it far?',es:'¿Está lejos?',ph:'Es-TA LEH-hos?'},
+  {cat:'Directions',en:'Can you call me a taxi?',es:'¿Puede llamarme un taxi?',ph:'PWEH-deh ya-MAR-meh oon TAK-see?'},
+  // Help & Emergencies
+  {cat:'Help',en:'I need a doctor',es:'Necesito un médico',ph:'neh-seh-SEE-to oon MEH-dee-ko'},
+  {cat:'Help',en:'Call the police!',es:'¡Llame a la policía!',ph:'YA-meh a la po-lee-SEE-a'},
+  {cat:'Help',en:'Help!',es:'¡Socorro!',ph:'So-KOR-ro'},
+  {cat:'Help',en:'I don\'t speak Spanish',es:'No hablo español',ph:'No AH-blo es-PAN-yol'},
+  {cat:'Help',en:'Can you help me?',es:'¿Me puede ayudar?',ph:'Meh PWEH-deh a-yoo-DAR?'},
+  {cat:'Help',en:'Do you speak English?',es:'¿Habla inglés?',ph:'AH-bla in-GLES?'},
+  {cat:'Help',en:'I am lost',es:'Estoy perdido',ph:'Es-TOY per-DEE-do'},
+  // Shopping
+  {cat:'Shopping',en:'How much does this cost?',es:'¿Cuánto cuesta esto?',ph:'KWAN-to KWES-ta ES-to?'},
+  {cat:'Shopping',en:'That\'s too expensive',es:'Es demasiado caro',ph:'Es deh-ma-SYA-do KA-ro'},
+  {cat:'Shopping',en:'Do you have a smaller size?',es:'¿Tiene una talla más pequeña?',ph:'TYE-neh OO-na TA-ya mas peh-KEH-nya?'},
+  {cat:'Shopping',en:'I\'ll take it',es:'Me lo llevo',ph:'Meh lo YEH-vo'},
+  {cat:'Shopping',en:'Do you accept cards?',es:'¿Acepta tarjetas?',ph:'a-THEP-ta tar-HEH-tas?'},
+];
+
+const CATS = ['all','Basics','Food','Directions','Help','Shopping'];
+
+function buildTranslator() {
+  // categories
+  const catsEl = document.getElementById('tCats');
+  if (!catsEl) return;
+  catsEl.innerHTML = '';
+  CATS.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'tcat' + (c === 'all' ? ' on' : '');
+    btn.textContent = c === 'all' ? 'All Phrases' : c;
+    btn.onclick = () => {
+      activeCat = c;
+      document.querySelectorAll('.tcat').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      renderCards();
+    };
+    catsEl.appendChild(btn);
+  });
+  renderCards();
+}
+
+function renderCards() {
+  const grid = document.getElementById('tCards');
+  if (!grid) return;
+  const e2s = tDir === 'en-es';
+  const filtered = activeCat === 'all' ? PHRASES : PHRASES.filter(p => p.cat === activeCat);
+  grid.innerHTML = '';
+  filtered.forEach((p, i) => {
+    const card = document.createElement('button');
+    card.className = 'ph-card';
+    const src = e2s ? p.en : p.es;
+    const tgt = e2s ? p.es : p.en;
+    const srcLang = e2s ? 'en' : 'es';
+    const tgtLang = e2s ? 'es' : 'en';
+    card.innerHTML = `
+      <div class="ph-card-cat">${p.cat}</div>
+      <div class="ph-front">
+        <div class="ph-src">${src}</div>
+        <div class="ph-hint">Tap to see translation →</div>
+      </div>
+      <div class="ph-back">
+        <div class="ph-tgt">${tgt}</div>
+        <div class="ph-phonetic">${e2s ? p.ph : ''}</div>
+        <div class="ph-actions">
+          <button class="ph-listen" onclick="event.stopPropagation();spkPhrase('${tgt.replace(/'/g,"\\'")}','${tgtLang}',this)">🔊 ${e2s ? 'Escuchar' : 'Listen'}</button>
+          <button class="ph-listen-src" onclick="event.stopPropagation();spkPhrase('${src.replace(/'/g,"\\'")}','${srcLang}',this)">🔊 ${e2s ? 'Listen (EN)' : 'Escuchar (ES)'}</button>
+          <button class="ph-flip-back" onclick="event.stopPropagation();flipBack(this)">↩ Back</button>
+        </div>
+      </div>`;
+    card.onclick = () => card.classList.toggle('flipped');
+    grid.appendChild(card);
+  });
+}
+
+function flipBack(btn) {
+  btn.closest('.ph-card').classList.remove('flipped');
+}
+
+function spkPhrase(txt, lang, btn) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  const isEs = lang === 'es';
+  u.lang = isEs ? 'es-ES' : 'en-GB';
+  u.rate = 0.88;
+  const orig = btn.textContent;
+  btn.textContent = '🔊 Playing…';
+  u.onend = () => { btn.textContent = orig; };
+  const doSpk = () => {
+    const vs = window.speechSynthesis.getVoices();
+    const v = vs.find(x => x.lang.startsWith(isEs ? 'es' : 'en'));
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  };
+  window.speechSynthesis.getVoices().length > 0 ? doSpk() : (window.speechSynthesis.onvoiceschanged = doSpk);
+}
+
+function tSwap() {
+  tDir = tDir === 'en-es' ? 'es-en' : 'en-es';
+  const e2s = tDir === 'en-es';
+  const s = document.getElementById('tSrcLbl'); if(s) s.textContent = e2s ? '🇬🇧 English' : '🇪🇸 Español';
+  const t = document.getElementById('tTgtLbl'); if(t) t.textContent = e2s ? '🇪🇸 Español' : '🇬🇧 English';
+  renderCards();
+}
+
+buildTranslator();
+</script>
+</body>
+</html>
